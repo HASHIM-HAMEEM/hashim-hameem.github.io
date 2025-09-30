@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hashim Hameem - Mobile App Developer | BillExpert Invoice Management">
+    <title>Hashim Hameem - Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px 40px;
+            text-align: center;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .app-showcase {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .app-showcase h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+        }
+        
+        .app-showcase p {
+            color: #555;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .feature {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .feature h3 {
+            color: #667eea;
+            margin-bottom: 5px;
+            font-size: 1em;
+        }
+        
+        .feature p {
+            color: #777;
+            font-size: 0.9em;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 1em;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .btn-secondary:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .contact {
+            margin-top: 30px;
+            padding-top: 30px;
+            border-top: 2px solid #eee;
+        }
+        
+        .contact h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .contact-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .contact-link:hover {
+            color: #764ba2;
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 20px 40px;
+            text-align: center;
+            color: #777;
+            font-size: 0.9em;
+        }
+        
+        .palestine {
+            margin-top: 10px;
+            font-size: 1.1em;
+        }
+        
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .header p {
+                font-size: 1em;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👨‍💻 Hashim Hameem</h1>
+            <p>Mobile App Developer | Flutter Specialist</p>
+        </div>
+        
+        <div class="content">
+            <div class="app-showcase">
+                <h2>🧾 BillExpert</h2>
+                <p>Professional Invoice & Billing Management Application</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <h3>📊 Invoice Management</h3>
+                        <p>Create and manage professional invoices</p>
+                    </div>
+                    <div class="feature">
+                        <h3>💰 Multi-Currency</h3>
+                        <p>Support for 50+ currencies with live rates</p>
+                    </div>
+                    <div class="feature">
+                        <h3>👥 Client Management</h3>
+                        <p>Comprehensive client database</p>
+                    </div>
+                    <div class="feature">
+                        <h3>📱 Modern UI</h3>
+                        <p>Beautiful dark/light themes</p>
+                    </div>
+                </div>
+                
+                <div class="buttons">
+                    <a href="https://github.com/HASHIM-HAMEEM/BillExpertApp" class="btn btn-primary" target="_blank">
+                        📦 View on GitHub
+                    </a>
+                    <a href="https://hashim-hameem.github.io/BillExpertApp/" class="btn btn-secondary" target="_blank">
+                        📖 Documentation
+                    </a>
+                    <a href="https://hashim-hameem.github.io/BillExpertApp/privacy-policy.html" class="btn btn-secondary" target="_blank">
+                        🔒 Privacy Policy
+                    </a>
+                </div>
+            </div>
+            
+            <div class="contact">
+                <h3>📞 Get in Touch</h3>
+                <div class="contact-links">
+                    <a href="mailto:scnz141@gmail.com" class="contact-link">✉️ Email</a>
+                    <a href="https://github.com/HASHIM-HAMEEM" class="contact-link" target="_blank">💻 GitHub</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>© 2024 Hashim Hameem. Built with Flutter & ❤️</p>
+            <p class="palestine">🇵🇸 Free Palestine</p>
+        </div>
+    </div>
+</body>
+</html>
+
