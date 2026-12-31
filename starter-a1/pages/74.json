@@ -1,0 +1,13 @@
+{
+  "ar": "مُلَاحَظَاتٌ",
+  "en": "Notes",
+  "a": [],
+  "tasks": [
+    {
+      "kind": "notes",
+      "title": "Notes",
+      "prompt": "مُلَاحَظَاتٌ",
+      "items": []
+    }
+  ]
+}
