@@ -18,7 +18,8 @@
         "نَ",
         "كِ",
         "رُ"
-      ]
+      ],
+      "hint": "Read and match the similar letters."
     },
     {
       "kind": "trace",
@@ -30,7 +31,8 @@
         "مَ مُ مِ",
         "هَ هُ هِ",
         "وَ وُ وِ"
-      ]
+      ],
+      "hint": "Read and write the three signs of movement as shown in the example."
     }
   ]
 }

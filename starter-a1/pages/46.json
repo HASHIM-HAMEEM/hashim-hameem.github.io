@@ -25,7 +25,7 @@
         "مَا هَذَا؟ هَذَا شُبَّاكٌ.",
         "مَا هَذِهِ؟ هَذِهِ سَاعَةٌ."
       ],
-      "media": "student schoolgirl window clock",
+      "media": "abbas maryam window watch",
       "track": 1399,
       "cues": [
         [
@@ -60,7 +60,7 @@
         "مَا هَذَا؟ هَذَا شُبَّاكٌ.",
         "مَا هَذِهِ؟ هَذِهِ سَاعَةٌ."
       ],
-      "media": "student schoolgirl window clock",
+      "media": "abbas maryam window watch",
       "track": 1400,
       "cues": [
         [
@@ -95,30 +95,32 @@
         "مَا هَذَا؟ هَذَا شُبَّاكٌ.",
         "مَا هَذِهِ؟ هَذِهِ سَاعَةٌ."
       ],
-      "media": "student schoolgirl window clock"
+      "media": "abbas maryam window watch"
     },
     {
       "kind": "read",
       "title": "Partner",
-      "prompt": "اِسْأَلْ زَمِيلَكَ كَمَا فِي الْمِثَالِ",
+      "prompt": "اِسْأَلْ زَمِيلَكَ كَمَا فِي الْمِثَالَيْنِ",
       "items": [
-        "مَنْ هَذَا؟ هَذَا مُعَلِّمٌ.",
-        "مَا هَذَا؟ هَذَا ظَرْفٌ.",
-        "طَه حُسَيْن",
-        "مُعَلِّمَة",
-        "أَحْمَد شَوْقِي",
-        "هَرَم",
-        "وَرْدَة",
-        "فُرْشَاة",
-        "وِسَادَة",
-        "هَاتِف",
-        "طَالِب"
-      ]
+        "ط١ مَا هَذَا؟ ط٢ هَذَا ظَرْفٌ.",
+        "ط١ مَنْ هَذَا؟ ط٢ هَذَا مُعَلِّمٌ.",
+        "طَهَ حُسَيْن",
+        "مُعَلِّمَةٌ",
+        "أَحْمَدُ شَوْقِي",
+        "هَرَمٌ",
+        "وَرْدَةٌ",
+        "فُرْشَاةٌ",
+        "وِسَادَةٌ",
+        "هَاتِفٌ",
+        "طَالِبٌ"
+      ],
+      "hint": "Ask your partner as in the examples.",
+      "media": "envelope teacher – educator – pyramid rose brush pillow phone student"
     },
     {
       "kind": "choice",
       "title": "Complete",
-      "prompt": "اِمْلَأِ الْفَرَاغَ بِالْمُنَاسِبِ",
+      "prompt": "اِمْلَأِ الْفَرَاغَ بِـ «مَا / مَنْ»",
       "items": [
         "مَا|مَنْ",
         "مَنْ|مَا",

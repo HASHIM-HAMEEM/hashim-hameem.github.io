@@ -42,7 +42,7 @@
         "ي   يَد"
       ],
       "track": 1387,
-      "media": "family eggs figs dress cheese computer map dollar fly riyal olives stairs sun photo police student envelope flag washer brush pencil book meat wallet glasses phone pillow hand",
+      "media": "family eggs figs dress cheese computer map dollar fly riyal olives ladder sun photo police student envelope flag washer brush pen book meat wallet glasses mobile pillow hand",
       "cues": [
         [
           1387,
@@ -220,7 +220,7 @@
         "و   وِسَادَة",
         "ي   يَد"
       ],
-      "media": "family eggs figs dress cheese computer map dollar fly riyal olives stairs sun photo police student envelope flag washer brush pencil book meat wallet glasses phone pillow hand"
+      "media": "family eggs figs dress cheese computer map dollar fly riyal olives ladder sun photo police student envelope flag washer brush pen book meat wallet glasses mobile pillow hand"
     },
     {
       "kind": "choice",
@@ -253,7 +253,7 @@
         "ذُبَابَة": "fly",
         "رِيَال": "riyal",
         "زَيْتُون": "olives",
-        "سُلَّم": "stairs",
+        "سُلَّم": "ladder",
         "شَمْس": "sun",
         "صُورَة": "photo",
         "ضَابِط": "police",
@@ -262,12 +262,12 @@
         "عَلَم": "flag",
         "غَسَّالَة": "washer",
         "فُرْشَاة": "brush",
-        "قَلَم": "pencil",
+        "قَلَم": "pen",
         "كِتَاب": "book",
         "لَحْم": "meat",
         "مِحْفَظَة": "wallet",
         "نَظَّارَة": "glasses",
-        "هَاتِف": "phone",
+        "هَاتِف": "mobile",
         "وِسَادَة": "pillow",
         "يَد": "hand"
       },
@@ -332,7 +332,38 @@
           86.65,
           87.78
         ]
-      ]
+      ],
+      "bankItems": [
+        "أُسْرَة",
+        "بَيْض",
+        "تِين",
+        "ثَوْب",
+        "جُبْن",
+        "حَاسُوب",
+        "خَرِيطَة",
+        "دُولَار",
+        "ذُبَابَة",
+        "رِيَال",
+        "زَيْتُون",
+        "سُلَّم",
+        "شَمْس",
+        "صُورَة",
+        "ضَابِط",
+        "طَالِب",
+        "ظَرْف",
+        "عَلَم",
+        "غَسَّالَة",
+        "فُرْشَاة",
+        "قَلَم",
+        "كِتَاب",
+        "لَحْم",
+        "مِحْفَظَة",
+        "نَظَّارَة",
+        "هَاتِف",
+        "وِسَادَة",
+        "يَد"
+      ],
+      "hint": "Listen. Put a check (✓) in the correct box."
     },
     {
       "kind": "forms",
@@ -345,7 +376,9 @@
         "ض",
         "ط",
         "ظ"
-      ]
+      ],
+      "section": "الْكِتَابَةُ",
+      "hint": "Look and notice."
     },
     {
       "kind": "join",
@@ -359,7 +392,7 @@
         "ضرب",
         "طابور",
         "ينظر",
-        "حظظ",
+        "حظّ",
         "دبوس",
         "صاروخ",
         "صباح",
@@ -367,7 +400,9 @@
         "ريش",
         "نظر",
         "بيض"
-      ]
+      ],
+      "section": "الْكِتَابَةُ",
+      "hint": "Join the letters to form words."
     }
   ],
   "secondTab": 3

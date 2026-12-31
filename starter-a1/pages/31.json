@@ -27,7 +27,18 @@
         2,
         1
       ],
-      "bank": "اوي"
+      "bank": "اوي",
+      "questions": [
+        "قَمِـ…ـص",
+        "سَبُّـ…رَة",
+        "تُـ…ت",
+        "قِطَـ…ر",
+        "فِـ…ل",
+        "غَزَ…ل",
+        "دِ…ك"
+      ],
+      "model": "قَمِيص ← ي",
+      "hint": "Write the missing vowel for each word below."
     },
     {
       "kind": "find",
@@ -53,7 +64,15 @@
         2,
         1
       ],
-      "hint": "Choose the sign that comes before the underlined long vowel."
+      "hint": "Choose the sign that comes before the underlined long vowel.",
+      "questions": [
+        "جِدار",
+        "ديك",
+        "كِتاب",
+        "خَروف",
+        "دولار"
+      ],
+      "model": "جِدَار ← دَ"
     },
     {
       "kind": "find",
@@ -65,7 +84,9 @@
         "بَاب",
         "ذِرَاع"
       ],
-      "targets": "يواا"
+      "targets": "يواا",
+      "model": "زِير ← ي",
+      "hint": "Read. Then write the long vowel letter as shown in the example."
     },
     {
       "kind": "read",
@@ -112,7 +133,8 @@
           21.12,
           22.62
         ]
-      ]
+      ],
+      "hint": "Look, listen and notice the difference."
     },
     {
       "kind": "forms",
@@ -125,7 +147,9 @@
         "ث",
         "ن",
         "ي"
-      ]
+      ],
+      "section": "الْكِتَابَةُ",
+      "hint": "Look and notice."
     },
     {
       "kind": "join",
@@ -147,7 +171,9 @@
         "ثبت",
         "أين",
         "أثاث"
-      ]
+      ],
+      "section": "الْكِتَابَةُ",
+      "hint": "Join the letters to form words."
     }
   ]
 }

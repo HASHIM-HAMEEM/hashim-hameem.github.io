@@ -114,7 +114,7 @@
     {
       "kind": "choice",
       "title": "Partner",
-      "prompt": "أَجْرِ الْحِوَارَ مَعَ زَمِيلِكَ كَمَا فِي الْمِثَالِ",
+      "prompt": "اُنْظُرْ إِلَى الصُّوَرِ وَأَجْرِ الْحِوَارَ مَعَ زَمِيلِكَ كَمَا فِي الْمِثَالِ",
       "items": [
         "أَمَامَ|تَحْتَ|فِي",
         "فَوْقَ|تَحْتَ|خَلْفَ",
@@ -142,7 +142,9 @@
         0,
         2
       ],
-      "media": "car+house clock+map pencil+book cat+car board+teacher dress+washer glasses+computer"
+      "media": "car+house clock+map pencil+book cat+car board+teacher dress+washer glasses+computer",
+      "model": "أَيْنَ السَّيَّارَةُ؟ السَّيَّارَةُ أَمَامَ الْبَيْتِ.",
+      "hint": "Look at the pictures. Practice with your partner."
     }
   ]
 }

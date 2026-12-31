@@ -444,7 +444,8 @@
           166.73,
           167.45
         ]
-      ]
+      ],
+      "hint": "Listen and notice."
     },
     {
       "kind": "sounds",
@@ -874,14 +875,16 @@
           213.77,
           214.53
         ]
-      ]
+      ],
+      "hint": "Listen and repeat."
     },
     {
       "kind": "sounds",
       "title": "Read",
       "prompt": "اِقْرَأْ",
       "items": [],
-      "set": "short"
+      "set": "short",
+      "hint": "Read."
     }
   ]
 }

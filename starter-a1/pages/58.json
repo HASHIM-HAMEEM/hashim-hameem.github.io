@@ -63,7 +63,17 @@
           126.98
         ]
       ],
-      "media": "cup+cup student+student dress+dress – computer+vintage openwindow+closedwindow active+asleep –"
+      "media": "cup+cup student+student dress+dress – computer+vintage openwindow+closedwindow active+asleep –",
+      "rows": [
+        "كَبِيرٌ / صَغِيرٌ",
+        "طَوِيلٌ / قَصِيرٌ",
+        "نَظِيفٌ / وَسِخٌ",
+        "ثَقِيلٌ / خَفِيفٌ",
+        "جَدِيدٌ / قَدِيمٌ",
+        "مَفْتُوحٌ / مُغْلَقٌ",
+        "نَشِيطٌ / كَسْلَانُ",
+        "سَهْلٌ / صَعْبٌ"
+      ]
     },
     {
       "kind": "read",
@@ -122,7 +132,17 @@
           167.83
         ]
       ],
-      "media": "cup+cup student+student dress+dress – computer+vintage openwindow+closedwindow active+asleep –"
+      "media": "cup+cup student+student dress+dress – computer+vintage openwindow+closedwindow active+asleep –",
+      "rows": [
+        "كَبِيرٌ / صَغِيرٌ",
+        "طَوِيلٌ / قَصِيرٌ",
+        "نَظِيفٌ / وَسِخٌ",
+        "ثَقِيلٌ / خَفِيفٌ",
+        "جَدِيدٌ / قَدِيمٌ",
+        "مَفْتُوحٌ / مُغْلَقٌ",
+        "نَشِيطٌ / كَسْلَانُ",
+        "سَهْلٌ / صَعْبٌ"
+      ]
     },
     {
       "kind": "read",
@@ -138,7 +158,17 @@
         "الطَّالِبُ نَشِيطٌ. الطَّالِبُ كَسْلَانُ.",
         "الدَّرْسُ سَهْلٌ. الدَّرْسُ صَعْبٌ."
       ],
-      "media": "cup+cup student+student dress+dress – computer+vintage openwindow+closedwindow active+asleep –"
+      "media": "cup+cup student+student dress+dress – computer+vintage openwindow+closedwindow active+asleep –",
+      "rows": [
+        "كَبِيرٌ / صَغِيرٌ",
+        "طَوِيلٌ / قَصِيرٌ",
+        "نَظِيفٌ / وَسِخٌ",
+        "ثَقِيلٌ / خَفِيفٌ",
+        "جَدِيدٌ / قَدِيمٌ",
+        "مَفْتُوحٌ / مُغْلَقٌ",
+        "نَشِيطٌ / كَسْلَانُ",
+        "سَهْلٌ / صَعْبٌ"
+      ]
     }
   ]
 }

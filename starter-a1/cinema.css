@@ -171,6 +171,7 @@ footer button {
   position: relative;
   padding: 8px;
   flex: none;
+  white-space: nowrap;
 }
 .tabs .active {
   color: white;
@@ -1058,7 +1059,7 @@ button.wrong {
   min-height: 200px;
 }
 .balloon {
-  width: clamp(100px, 12vw, 230px);
+  width: clamp(62px, 7.2vw, 134px);
   aspect-ratio: 0.82;
   display: block;
   position: relative;
@@ -1107,6 +1108,7 @@ button.wrong {
   min-width: 0;
 }
 .calendar button span {
+  white-space: nowrap;
   font-size: clamp(12px, 1.1vw, 24px);
 }
 .calendar button.today,
@@ -1286,7 +1288,7 @@ button.wrong {
     gap: 6px;
   }
   .tabs button {
-    flex: auto;
+    flex: 1 0 auto;
     font-size: 13px;
     padding: 6px;
     min-height: 42px;
@@ -1530,8 +1532,11 @@ button.wrong {
     font-size: 13px;
     min-height: 33px;
   }
+  .calendar button:has(span) {
+    padding-inline: 0;
+  }
   .calendar button span {
-    font-size: 13px;
+    font-size: clamp(11.5px, 3.6vw, 15px);
   }
   .line {
     padding: 12px 18px;
@@ -1640,4 +1645,179 @@ video[data-film="police"] {
     radial-gradient(ellipse at 35% 69%, #422816 0 4%, transparent 5%);
   opacity: 0.92;
   filter: blur(1.6px);
+}
+
+.example {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  font-size: 0.85rem;
+  color: var(--gold);
+}
+.example [lang],
+.bookrow {
+  font-size: clamp(22px, 2vw, 36px);
+  line-height: 1.7;
+}
+.answers.book-bank {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+.answers.book-bank button {
+  gap: 1px;
+  padding: 6px;
+  min-height: 60px;
+}
+.answers.book-bank button [lang] {
+  font-size: clamp(21px, 2vw, 34px);
+}
+.answers.book-bank img {
+  max-height: 62px;
+  object-fit: cover;
+}
+.stage:has(.book-bank) .spot {
+  align-self: start;
+  position: sticky;
+  top: 10px;
+  z-index: 2;
+  background: var(--ink, #091827);
+}
+.sample .solar,
+.sample .lunar,
+.stage.mark .pool .selected [lang] {
+  text-decoration: underline var(--gold);
+  text-underline-offset: 0.24em;
+}
+.sample .lunar {
+  text-decoration-style: double;
+}
+@media (max-width: 880px) {
+  .stage:has(.book-bank) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stage:has(.book-bank) .spot {
+    top: 0;
+    gap: 6px;
+    padding: 6px;
+  }
+  .answers.book-bank button:has(img) {
+    padding: 3px;
+  }
+  .answers.book-bank button [lang] {
+    font-size: clamp(18px, 5vw, 24px);
+  }
+  .answers.book-bank button {
+    min-height: 54px;
+  }
+  .stage:has(.book-bank) .soundmark {
+    display: none;
+  }
+}
+
+.opener:has(button:nth-child(8)) {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: dense;
+}
+.opener:has(button:nth-child(8)) button:last-child {
+  grid-row: span 1;
+}
+.subheading {
+  color: var(--gold);
+  font-size: clamp(24px, 2.5vw, 40px);
+  line-height: 1.55;
+}
+.answers.book-bank:has(button:nth-child(6):last-child) {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.answers.book-bank:has(button:nth-child(20):last-child) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.answers.book-bank .right svg {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.color {
+  gap: clamp(14px, 2vw, 30px);
+  padding: 0;
+  min-height: 0;
+}
+.color-pair {
+  display: block;
+  width: min(31vh, 26vw, 320px);
+  aspect-ratio: 1;
+  background: url("pictures/colors.png") no-repeat;
+  background-size: 300% 300%;
+  border-radius: 10px;
+}
+.stage:has(.color) .spot {
+  gap: 1vh;
+}
+.stage:has(.color) .sample {
+  line-height: 1.5;
+}
+.answers.long-answers:not(.book-bank) button {
+  flex-basis: 45%;
+}
+.answers.long-answers:not(.book-bank) [lang] {
+  font-size: clamp(25px, 2.35vw, 38px);
+}
+.answers.book-bank button {
+  position: relative;
+  min-width: 0;
+}
+.answers.book-bank:has(button:nth-child(6):last-child) img {
+  max-height: clamp(104px, 17vh, 218px);
+}
+@media (max-width: 880px) {
+  .answers.long-answers:not(.book-bank) button {
+    flex-basis: 100%;
+  }
+  .color-pair {
+    width: min(52vw, 23vh);
+  }
+  .answers.book-bank:has(button:nth-child(6):last-child) img {
+    max-height: 95px;
+    aspect-ratio: 1;
+  }
+  .stage:has(.book-bank) .spot:has(.cutaway) {
+    position: static;
+  }
+  .example {
+    gap: 8px;
+    line-height: 1.25;
+  }
+  .example [lang] {
+    line-height: 1.5;
+    text-align: right;
+  }
+  .answers.book-bank img {
+    aspect-ratio: 1.1;
+    object-position: center;
+  }
+  .answers.book-bank:has(button:nth-child(28)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.sequence .cutaway {
+  width: min(100%, 36vh);
+  max-height: 20vh;
+}
+.sample :is(.solar, .lunar) {
+  font-weight: inherit;
+}
+@media (max-width: 480px) {
+  .stage:has(
+      [data-film="winter"],
+      [data-film="summer"],
+      [data-film="spring"],
+      [data-film="autumn"]
+    )
+    .index.compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }

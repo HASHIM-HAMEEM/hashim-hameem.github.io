@@ -17,7 +17,8 @@
         "صِلْ",
         "ضَعْ",
         "اِسْتَمِعْ"
-      ]
+      ],
+      "hint": "Read the following."
     },
     {
       "kind": "match",
@@ -31,7 +32,8 @@
         "دُقْ",
         "دُرْ",
         "أَخْ"
-      ]
+      ],
+      "hint": "Match the same words as in the example."
     }
   ]
 }

@@ -162,7 +162,8 @@
           70.77,
           71.59
         ]
-      ]
+      ],
+      "hint": "Listen and notice."
     },
     {
       "kind": "sounds",
@@ -312,14 +313,16 @@
           92.75,
           93.6
         ]
-      ]
+      ],
+      "hint": "Listen and repeat."
     },
     {
       "kind": "sounds",
       "title": "Read",
       "prompt": "اِقْرَأْ",
       "items": [],
-      "set": "sukun"
+      "set": "sukun",
+      "hint": "Read."
     }
   ]
 }

@@ -122,7 +122,8 @@
           ]
         ]
       ],
-      "media": "office office chat greet women"
+      "media": "handshake office chat greet colleagues",
+      "hint": "Look, listen and notice."
     },
     {
       "kind": "dialog",
@@ -240,7 +241,8 @@
           ]
         ]
       ],
-      "media": "office office chat greet women"
+      "media": "handshake office chat greet colleagues",
+      "hint": "Listen and repeat."
     },
     {
       "kind": "dialog",
@@ -330,7 +332,8 @@
           ]
         ]
       ],
-      "media": "office office chat greet women"
+      "media": "handshake office chat greet colleagues",
+      "hint": "Read."
     },
     {
       "kind": "dialog",
@@ -420,7 +423,8 @@
           ]
         ]
       ],
-      "media": "office office chat greet women"
+      "media": "handshake office chat greet colleagues",
+      "hint": "Practice with your partner. Choose a voice, then reveal your line."
     },
     {
       "kind": "match",
@@ -429,31 +433,46 @@
       "items": [
         "كَيْفَ الْحَالُ؟",
         "أَهْلًا وَسَهْلًا.",
-        "مَرْحَبًا (هُوَ)",
-        "مَرْحَبًا (هِيَ)"
+        "مَرْحَبًا.",
+        "مَرْحَبًا."
       ],
       "responses": [
         "بِخَيْرٍ وَالْحَمْدُ لِلَّهِ.",
         "أَهْلًا بِكَ.",
         "مَرْحَبًا بِكَ.",
         "مَرْحَبًا بِكِ."
+      ],
+      "hint": "Match the proper expressions. Use the speakers in the picture for بِكَ or بِكِ.",
+      "media": "office chat handshake colleagues",
+      "bankItems": [
+        "مَرْحَبًا بِكَ.",
+        "بِخَيْرٍ وَالْحَمْدُ لِلَّهِ.",
+        "مَرْحَبًا بِكِ.",
+        "أَهْلًا بِكَ."
       ]
     },
     {
       "kind": "choice",
       "title": "Complete",
-      "prompt": "اِمْلَأِ الْفَرَاغَ بِالْمُنَاسِبِ",
+      "prompt": "اِمْلَأِ الْفَرَاغَاتِ بِالْمُنَاسِبِ",
       "items": [
-        "الحال|الخير",
-        "سهلًا|مرحبًا",
-        "بخير|صباح",
-        "مرحبًا|السلام"
+        "الْحَالُ|الْخَيْرِ",
+        "سَهْلًا.|مَرْحَبًا.",
+        "بِخَيْرٍ|صَبَاحُ",
+        "مَرْحَبًا|السَّلَامُ"
       ],
       "questions": [
         "كَيْفَ …؟",
         "أَهْلًا وَ …",
-        "… وَالْحَمْدُ لِلَّهِ",
-        "… بِكَ"
+        "… وَالْحَمْدُ لِلَّهِ.",
+        "… بِكَ."
+      ],
+      "hint": "Fill in the blanks.",
+      "solutions": [
+        "كَيْفَ الْحَالُ؟",
+        "أَهْلًا وَسَهْلًا.",
+        "بِخَيْرٍ وَالْحَمْدُ لِلَّهِ.",
+        "مَرْحَبًا بِكَ."
       ]
     }
   ],

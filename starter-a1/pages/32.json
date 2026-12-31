@@ -21,9 +21,9 @@
       "title": "Listen",
       "prompt": "اِسْتَمِعْ وَلَاحِظْ",
       "items": [
-        "إِنَّ  =  نْ + نَ",
-        "أَيُّ  =  يْ + يُ",
-        "رَبِّ  =  بْ + بِ"
+        "إِنَّ  (نَّ = نْ + نَ)",
+        "أَيُّ  (يُّ = يْ + يُ)",
+        "رَبِّ  (بِّ = بْ + بِ)"
       ],
       "track": 1381,
       "cues": [
@@ -42,7 +42,8 @@
           20.0,
           21.75
         ]
-      ]
+      ],
+      "hint": "Listen and notice."
     },
     {
       "kind": "read",
@@ -60,7 +61,7 @@
         "سِكِّين"
       ],
       "track": 1382,
-      "media": "triangle window car board pin skirt ac teacher knife",
+      "media": "warning window car board pin skirt ac teacher knife",
       "cues": [
         [
           1382,
@@ -107,7 +108,8 @@
           56.2,
           57.99
         ]
-      ]
+      ],
+      "hint": "Look, listen and repeat."
     },
     {
       "kind": "read",
@@ -124,7 +126,7 @@
         "مُعَلِّم",
         "سِكِّين"
       ],
-      "media": "triangle window car board pin skirt ac teacher knife"
+      "media": "warning window car board pin skirt ac teacher knife"
     }
   ]
 }

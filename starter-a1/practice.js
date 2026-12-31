@@ -97,13 +97,13 @@ function scene(names, pos = "") {
     "cutaway " + (pos !== "" ? "scene pos" + pos : ""),
   );
 }
-function distanceScene(names, depth) {
+function distanceScene(names, depth, nearCount) {
   const objects = names.split("+");
   const slot = (side, pictures = []) =>
     `<span class="object ${side}">${pictures.map((m) => film(m)).join("")}</span>`;
   const near =
     depth === "both"
-      ? objects.splice(0, Math.ceil(objects.length / 2))
+      ? objects.splice(0, nearCount ?? Math.ceil(objects.length / 2))
       : depth === "near"
         ? objects
         : [];
@@ -170,6 +170,7 @@ export function makePractice({
     talk = kind === "dialog",
     reading = ["read", "sounds"].includes(kind),
     tracing = ["forms", "trace"].includes(kind);
+  const numbered = new Map();
   let i = 0,
     answer,
     options = [],
@@ -200,7 +201,7 @@ export function makePractice({
     if (reading || talk) hit();
   }
   function render() {
-    main.innerHTML = `<article class="lesson"><div class="title"><div>${ar(d.ar)}<small>${d.en}</small></div><div>${ar(t.prompt, "instruction")}<small>${help(t, n)}</small></div></div><section class="stage"></section></article>`;
+    main.innerHTML = `<article class="lesson"><div class="title"><div>${ar(t.section || d.ar)}<small>${t.sectionEn || (t.section ? "Writing" : d.en)}</small></div><div>${ar(t.prompt, "instruction")}<small>${help(t, n)}</small></div></div>${t.model ? `<div class="example">Example ${ar(t.model)}</div>` : ""}<section class="stage"></section></article>`;
     display();
   }
   function choose(j, audio = false) {
@@ -259,7 +260,7 @@ export function makePractice({
     else if (media()) visual = scene(media());
     if (n === 58) {
       const [a, b] = s.split(". ");
-      s = a + "<br>" + b;
+      s = a + ".<br>" + b;
       const pair = media().split("+");
       visual = btn(
         "motion",
@@ -281,8 +282,8 @@ export function makePractice({
       const [head, example] = s.split(" • ");
       visual = btn(
         "motion",
-        "Move balloon",
-        `<span class="balloon" style="--tint:${d.palette[i]}"></span>`,
+        items[i],
+        `<span class="color-pair" style="background-position:${(i % 3) * 50}% ${Math.floor(i / 3) * 50}%"></span><span class="balloon" style="--tint:${d.palette[i]}"></span>`,
         "color",
       );
       labels = items.map(
@@ -290,13 +291,14 @@ export function makePractice({
           `<b class="swatch" style="background:${d.palette[j]}"></b>` +
           v.split(" / ")[0],
       );
-      s = head + "<br>" + example;
+      s = head + "<br>" + example.replace(" / ", "<br>");
     }
-    if (n === 62) {
-      visual = `<div class="calendar" dir="rtl">${ar("مَايُو / أَيَّار")}${items.map((v, j) => btn("item:" + j, v, ar(v), i === j ? "today" : "")).join("")}${Array.from({ length: 31 }, (_, k) => btn("item:" + (k % 7), "Day " + (k + 1), number(k + 1), k % 7 === i ? "today" : "")).join("")}</div>`;
+    if (d.calendar) {
+      visual = `<div class="calendar" dir="rtl">${ar(d.calendar.month)}${items.map((v, j) => btn("item:" + j, v, ar(v), i === j ? "today" : "")).join("")}${Array.from({ length: d.calendar.days }, (_, k) => btn("item:" + (k % 7), "Day " + (k + 1), number(k + 1), k % 7 === i ? "today" : "")).join("")}</div>`;
       labels = items;
     }
     if (n === 64) visual = ar(number(i + 1), "numeral");
+    if (n === 65 && i < 12) s = number(i + 1) + "　" + s;
     if (n === 65)
       labels = items.map((v, j) =>
         j < 12 ? number(j + 1) + "  " + v.split(" / ")[0] : v,
@@ -306,7 +308,14 @@ export function makePractice({
       labels = items.map((v) => v[0]);
     }
     if (n === 36 && items.length === 28) labels = items.map((v) => v[0]);
-    if (kind === "sounds") klass = "syllable";
+    if (t.pairs) {
+      const start = i - (i % 2);
+      s = items
+        .slice(start, start + 2)
+        .map((v, j) => (i === start + j ? `<em>${v}</em>` : v))
+        .join("　");
+      klass = "giant";
+    } else if (kind === "sounds") klass = "syllable";
     else if (s.length < 7 && !visual) klass = "giant";
     else if (s.length > 38 || s.includes("<br>")) klass = "phrase";
     if (
@@ -321,25 +330,26 @@ export function makePractice({
       labels = items.map((v, k) => number(k + 1));
     if (n === 58) labels = items.map((v) => v.split(" ")[1].replace(".", ""));
     if (n === 52) s = s.replace(/ وَ/g, " <em>وَ</em>");
-    box.innerHTML = `<div class="spot">${visual}${btn("word", "Practice this item", ar(s, "sample " + klass), "focusword")}
+    box.innerHTML = `<div class="spot">${t.rows?.[i] && n !== 38 ? ar(t.rows[i], "subheading") : ""}${visual}${btn("word", "Practice this item", ar(s, "sample " + klass), "focusword")}${t.rows && n === 38 ? ar(t.rows[i], "bookrow") : ""}
   <div class="buttons">${cues ? audioBtn() : btn("markread", "I read it", icon("check") + " I read it", "primary")}${arrows(i, total)}</div></div>
   ${items.length > 1 ? index(labels) : ""}`;
     if (items.length <= 1) box.classList.add("single");
   }
   function dialogue(box) {
-    const pair = items[i],
+    const turnOrder = t.reverseTurns?.includes(i) ? [1, 0] : [0, 1],
+      pair = items[i],
       practicing = title === "Role play";
     box.innerHTML = `<div class="spot">${scene(media())}<div class="buttons">${cues ? audioBtn() : ""}${arrows(i, total)}</div></div>
  <div class="script">
  <div class="takes">${ids.map((j) => btn("item:" + j, "Conversation " + (j + 1), number(j + 1), j === i ? "selected" : "")).join("")}</div>
  ${practicing ? `<div class="takes">${[0, 1].map((k) => btn("role:" + k, "Speak " + (k ? "second" : "first"), k ? "Speak second" : "Speak first", role === k ? "selected" : "")).join("")}</div>` : ""}
- ${pair.map((s, k) => btn("line:" + k, "Speaker " + (k + 1), icon("sound") + ar(practicing && role === k && !reveal ? "…" : s), "line line" + k)).join("")}
+ ${turnOrder.map((k) => btn("line:" + k, "Speaker " + (k + 1), icon("sound") + ar(practicing && role === k && !reveal ? "…" : pair[k]), "line line" + k)).join("")}
  ${practicing ? btn("response", "Compare my line", reveal ? "Replay my line" : "Reveal my line", "primary") : ""}
  </div>`;
   }
   function notes(box) {
     const key = "notes." + n;
-    box.innerHTML = `<div class="sheet">${items.length ? ar(items.join("　 "), "guide") : ""}
+    box.innerHTML = `<div class="sheet">${t.footnote ? ar(t.footnote, "bookrow") : ""}${items.length ? ar(items.join("<br>"), "guide") : ""}
   <textarea aria-label="Page ${n} notes" dir="auto" lang="ar" placeholder="اُكْتُبْ هُنَا …"></textarea>
   <div class="buttons"><small id="status"></small>${btn("download", "Save text file", icon("download") + " Save a copy")}</div></div>`;
     const field = $("textarea");
@@ -354,14 +364,14 @@ export function makePractice({
   }
   function trace(box) {
     const model = kind === "forms" ? forms(items[i]) : items[i];
-    box.innerHTML = `<div class="spot">${ar(model, "sample")}<div class="paper">${ar(model)}<canvas width="1200" height="380" aria-label="Writing practice area"></canvas></div>
+    box.innerHTML = `<div class="spot">${ar(t.questions?.[i] || model, "sample")}<div class="paper">${ar(model)}<canvas width="1200" height="380" aria-label="Writing practice area"></canvas></div>
   <div class="buttons">${btn("clear", "Clear drawing", icon("replay") + " Clear")}${btn("markread", "I practiced", "I practiced", "primary")}${arrows(i, total)}</div></div>${index(items)}`;
     pad(() => hit());
   }
   function order(box) {
     const sorting = kind === "order";
-    if (!deck) deck = sorting ? shuffle(ids) : ids;
-    box.innerHTML = `<div class="sequence"><div class="written" dir="rtl">${ar(matched.map((j) => items[j]).join("  ·  ") || "…")}</div>
+    if (!deck) deck = t.layout || (sorting ? shuffle(ids) : ids);
+    box.innerHTML = `<div class="sequence">${t.illustration ? scene(t.illustration) : ""}<div class="written" dir="rtl">${ar(matched.map((j) => items[j]).join("  ·  ") || "…")}</div>
   <div class="pool" dir="rtl">${deck.map((j) => btn("place:" + j, items[j], ar(items[j]), matched.includes(j) ? "selected" : "", matched.includes(j) ? "disabled" : "")).join("")}</div>
   <div class="buttons">${btn("again", "Start over", icon("replay") + " Again")}<small>${matched.length} / ${sorting ? items.length : t.correct.length}</small></div></div>`;
   }
@@ -370,15 +380,15 @@ export function makePractice({
       link = kind === "joiner",
       word = items[i];
     const pieces = link
-      ? word.split(" و").flatMap((v, j) => (j ? ["و", v] : [v]))
-      : letters(word);
+      ? word.split(" وَ").flatMap((v, j) => (j ? ["وَ", v] : [v]))
+      : t.parts?.[i]?.split(" ") || letters(word);
     if (!deck) deck = shuffle(pieces.map((_, j) => j));
     const result = filled.map((j) => pieces[j]);
     const display = link
-      ? result.join(" ").replaceAll(" و ", " و")
+      ? result.join(" ").replaceAll(" وَ ", " وَ")
       : result.join(join ? "" : " + ");
     box.innerHTML = `<div class="sequence">
-  ${ar(link ? word.replaceAll(" و", " … ") : join ? pieces.join(" + ") : word, "sample")}
+  ${ar(link ? word.replaceAll(" وَ", " … ") : join ? pieces.join(" + ") : word, "sample")}
   <div class="written">${ar(filled.length === pieces.length && join ? word : display || "…")}</div>
   <div class="pool" dir="rtl">${deck.map((j) => btn("piece:" + j, pieces[j], ar(pieces[j]), "", filled.includes(j) ? "disabled" : "")).join("")}</div>
   <div class="buttons">${btn("reset", "Clear", icon("replay") + " Clear")}${arrows(i, total)}</div></div>`;
@@ -387,7 +397,11 @@ export function makePractice({
   function challenge(box) {
     const item = items[i];
     let visual = t.distance
-      ? distanceScene(media(), i > 3 ? "both" : i % 2 ? "far" : "near")
+      ? distanceScene(
+          media(),
+          i > 3 ? "both" : i % 2 ? "far" : "near",
+          t.nearCount?.[i],
+        )
       : scene(media(), t.scene?.[i]);
     if (kind === "choice") {
       options = item.split("|");
@@ -403,18 +417,24 @@ export function makePractice({
               ? bare.indexOf(" ") - 1
               : Math.floor(bare.length / 2),
           );
-      prompt = bare.slice(0, j) + "ـ‌…‌ـ" + bare.slice(j + 1);
+      prompt = t.questions?.[i] || bare.slice(0, j) + "…" + bare.slice(j + 1);
+      if (n === 40) prompt = "…" + prompt;
+      if (n === 25) prompt = item + "　" + prompt;
       answer = bare[j];
       options = t.bank
         ? [...t.bank]
         : unique([answer, ...shuffle([...alphabet])]).slice(0, 4);
     } else if (kind === "find") {
+      const shown = t.questions?.[i] || item;
+      const index = t.focus
+        ? [...shown.matchAll(/[ء-ي]/gu)][t.focus[i]].index
+        : null;
       prompt = t.focus
-        ? item.slice(0, t.focus[i]) +
+        ? shown.slice(0, index) +
           "<em>" +
-          item[t.focus[i]] +
+          shown[index] +
           "</em>" +
-          item.slice(t.focus[i] + 1)
+          shown.slice(index + 1)
         : item;
       answer = t.targets[i];
       options =
@@ -434,10 +454,13 @@ export function makePractice({
         Math.min(5, bank.length),
       );
     }
-    options = shuffle(options);
+    options =
+      t.bankItems ||
+      t.optionOrder?.[i].map((j) => options[j]) ||
+      shuffle(options);
     box.innerHTML = `<div class="spot">${visual}${prompt ? ar(prompt, "sample " + (prompt.length > 16 ? "phrase" : "")) : '<span class="soundmark">' + icon("listen") + "</span>"}
   <div class="buttons">${cues ? audioBtn("Listen") : ""}${t.example ? btn("example", "Book example", icon("sound") + " Example", "primary") : ""}${arrows(i, total)}</div></div>
-  <div class="answers" dir="rtl">${options.map((s, j) => btn("answer:" + j, s, (t.pics?.[s] ? thumb(t.pics[s]) : "") + ar(t.choices ? "◌" + s : s))).join("")}</div>`;
+  <div class="answers ${options.some((s) => s.length > 14) ? "long-answers" : ""} ${t.bankItems && kind !== "match" ? "book-bank" : ""}" dir="rtl">${options.map((s, j) => btn("answer:" + j, s, (t.pics?.[s] ? thumb(t.pics[s]) : "") + ar(t.numberPics ? numbered.get(s) || "…" : t.choices ? "◌" + s : s))).join("")}</div>`;
   }
   function wrong(b) {
     b.classList.add("wrong");
@@ -448,7 +471,22 @@ export function makePractice({
     hit();
     lock = true;
     b?.classList.add("right");
+    if (t.numberPics && b) {
+      numbered.set(answer, number(i + 1));
+      b.querySelector("[lang]").textContent = number(i + 1);
+    }
     if (b) b.innerHTML += icon("check");
+    const sample = $(".stage .sample");
+    if (sample && t.solutions) sample.textContent = t.solutions[i];
+    else if (sample && kind === "missing") sample.textContent = items[i];
+    if (sample && n === 39 && kind === "choice") {
+      // Mark just the article. Include its sukūn in the lunar form.
+      const text = sample.textContent;
+      const article = document.createElement("b");
+      article.textContent = text.match(/^الْ?/u)[0];
+      article.className = answer.startsWith("ش") ? "solar" : "lunar";
+      sample.replaceChildren(article, text.slice(article.textContent.length));
+    }
     animate();
     timer = setTimeout(() => {
       deck = null;

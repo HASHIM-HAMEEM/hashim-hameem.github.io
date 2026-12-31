@@ -13,7 +13,7 @@ import {
   number,
 } from "./ui.js";
 import { createPlayer } from "./player.js";
-import { makePractice, help } from "./practice.js";
+import { makePractice, help } from "./practice.js?v=2";
 import { gallery } from "./gallery.js";
 
 const header = $("header"),
@@ -80,10 +80,11 @@ function play(seq, onTick) {
   displayPlay(true);
 }
 const range = (p) => p.n + (p.end !== p.n ? "–" + p.end : "");
-const saved = () => progress[n]?.[tab] || [];
+const progressKey = () => tasks[tab]?.progressKey ?? tab;
+const saved = () => progress[n]?.[progressKey()] || [];
 function credit(i = 0) {
   if (!progress[n]) progress[n] = {};
-  let a = (progress[n][tab] ??= []);
+  let a = (progress[n][progressKey()] ??= []);
   if (!a.includes(i)) {
     a.push(i);
     storage.set("progress", progress);
@@ -112,7 +113,7 @@ function go(i) {
   if (pages[i]) location.hash = pages[i].n;
 }
 async function json(path) {
-  const r = await fetch(path);
+  const r = await fetch(path + "?v=2");
   if (!r.ok) throw Error(path);
   return r.json();
 }
@@ -294,7 +295,7 @@ function intro({ data }) {
         .map((m, i) => btn("motion:" + i, "Play scene " + (i + 1), film(m)))
         .join(
           "",
-        )}</div><div class="story"><small>SECTION ${n === 42 ? "03" : "04"}</small>${ar(data.ar, "prompt")}<h1>${data.en}</h1><div class="jumpers">${data.links.map((k) => btn("jump:" + k, "Page " + k, ar(pages.find((v) => v.n === k).ar))).join("")}</div>${btn("advance", "Begin", "Begin" + icon("right"), "primary")}</div></section>`;
+        )}</div><div class="story"><small>SECTION ${n === 42 ? "03" : "04"}</small> ${data.section ? ar(data.section, "subheading") : ""}${ar(data.ar, "prompt")}<h1>${data.en}</h1><div class="jumpers">${data.links.map((k) => btn("jump:" + k, "Page " + k, ar(pages.find((v) => v.n === k).ar))).join("")}</div>${btn("advance", "Begin", "Begin" + icon("right"), "primary")}</div></section>`;
     },
     playAll() {
       credit();

@@ -143,26 +143,34 @@
     {
       "kind": "choice",
       "title": "Point",
-      "prompt": "اُنْظُرْ إِلَى الصُّورَةِ وَامْلَأِ الْفَرَاغَاتِ بِهُنَا أَوْ هُنَاكَ",
+      "prompt": "اُنْظُرْ إِلَى الصُّورَةِ وَامْلَأِ الْفَرَاغَاتِ بِـ«هُنَا» أَوْ «هُنَاكَ»",
       "items": [
-        "هنا|هناك",
-        "هناك|هنا",
-        "هنا|هناك",
-        "هناك|هنا",
-        "هنا • هناك|هناك • هنا",
-        "هنا • هناك|هناك • هنا"
+        "هُنَا|هُنَاكَ",
+        "هُنَاكَ|هُنَا",
+        "هُنَا|هُنَاكَ",
+        "هُنَاكَ|هُنَا",
+        "هُنَا • هُنَاكَ|هُنَاكَ • هُنَا",
+        "هُنَا • هُنَاكَ|هُنَاكَ • هُنَا"
       ],
       "questions": [
-        "العمارة …",
-        "السيارة …",
-        "السبورة …",
-        "الأسرة …",
-        "الخبز والبيض … والجبن والزيتون …",
-        "محمود وزينب ومريم … وعمّار …"
+        "الْعِمَارَةُ …",
+        "السَّيَّارَةُ …",
+        "السَّبُّورَةُ …",
+        "الْأُسْرَةُ …",
+        "الْخُبْزُ وَالْبَيْضُ … وَالْجُبْنُ وَالزَّيْتُونُ …",
+        "مَحْمُودٌ وَزَيْنَبُ وَمَرْيَمُ … وَعَمَّارٌ …"
       ],
-      "media": "apartments car board family bread+eggs+cheese+olives doctor+schoolgirl+nurse+student",
+      "media": "apartments car board family bread+eggs+cheese+olives child1+child2+child3+child4",
       "distance": true,
-      "hint": "Look at the foreground and the distance. Choose here or there."
+      "hint": "Look at the foreground and the distance. Choose here or there.",
+      "nearCount": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        3
+      ]
     }
   ]
 }

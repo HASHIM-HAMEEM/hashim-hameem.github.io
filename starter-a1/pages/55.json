@@ -8,7 +8,7 @@
     {
       "kind": "read",
       "title": "Talk",
-      "prompt": "أَجْرِ الْحِوَارَ مَعَ زَمِيلِكَ كَمَا فِي الْمِثَالِ",
+      "prompt": "أَجْرِ الْحِوَارَ مَعَ زَمِيلِكَ كَمَا فِي الْمِثَالَيْنِ",
       "items": [
         "مَنْ هُنَا؟ وَمَنْ هُنَاكَ؟ الْمُعَلِّمُ هُنَا وَالطَّالِبُ هُنَاكَ.",
         "مَاذَا هُنَا؟ وَمَاذَا هُنَاكَ؟ السُّلَّمُ هُنَا وَالْعَلَمُ هُنَاكَ.",
@@ -18,7 +18,20 @@
         "الْمُعَلِّمَة / الطَّالِبَة",
         "النَّظَّارَة / الْمِحْفَظَة"
       ],
-      "media": "teacher+student stairs+flag student+schoolgirl baby+cat dress+skirt educator+schoolgirl glasses+wallet"
+      "media": "teacher+student ladder+flag abbas+maryam baby+cat dress+skirt educator+schoolgirl glasses+wallet",
+      "hint": "Practice with your partner as in the examples.",
+      "rows": [
+        "الْمُعَلِّمُ / الطَّالِبُ",
+        "السُّلَّمُ / الْعَلَمُ",
+        "",
+        "",
+        "",
+        "",
+        ""
+      ],
+      "progressKey": 0,
+      "section": "هُنَا وَهُنَاكَ",
+      "sectionEn": "Here and there"
     },
     {
       "kind": "read",
@@ -65,7 +78,29 @@
           31.1,
           33.75
         ]
-      ]
+      ],
+      "progressKey": 1
+    },
+    {
+      "kind": "read",
+      "title": "Read numbers",
+      "items": [
+        "سِتَّةٌ وَعِشْرُونَ",
+        "سَبْعَةٌ وَعِشْرُونَ",
+        "ثَمَانِيَةٌ وَعِشْرُونَ",
+        "تِسْعَةٌ وَعِشْرُونَ",
+        "ثَلَاثُونَ"
+      ],
+      "numbers": [
+        "٢٦",
+        "٢٧",
+        "٢٨",
+        "٢٩",
+        "٣٠"
+      ],
+      "prompt": "اِقْرَأْ",
+      "hint": "Read.",
+      "progressKey": "readNumbers"
     },
     {
       "kind": "match",
@@ -112,7 +147,16 @@
           31.1,
           33.75
         ]
-      ]
+      ],
+      "progressKey": 2,
+      "bankItems": [
+        "٢٦",
+        "٢٧",
+        "٢٨",
+        "٢٩",
+        "٣٠"
+      ],
+      "hint": "Listen to your partner, and then point to the correct number."
     },
     {
       "kind": "order",
@@ -129,19 +173,77 @@
         "٢٨",
         "٢٩",
         "٣٠"
-      ]
+      ],
+      "progressKey": 3,
+      "layout": [
+        0,
+        1,
+        4,
+        5,
+        8,
+        3,
+        9,
+        6,
+        2,
+        7
+      ],
+      "hint": "Put the numbers in the correct order. Read out loud."
     },
     {
       "kind": "missing",
       "title": "Write",
       "prompt": "اُكْتُبِ الْحَرْفَ النَّاقِصَ ثُمَّ رَتِّبِ الْأَرْقَامَ",
       "items": [
-        "ستة وعشرون",
         "سبعة وعشرون",
         "ثمانية وعشرون",
+        "ستة وعشرون",
         "تسعة وعشرون",
         "ثلاثون"
-      ]
+      ],
+      "progressKey": 4,
+      "at": [
+        5,
+        12,
+        0,
+        2,
+        3
+      ],
+      "questions": [
+        "سَبْعَةٌ …عِشْرُونَ",
+        "ثَمَانِيَةٌ وَعِشْرُو…",
+        "…تَّةٌ وَعِشْرُونَ",
+        "تِسْ…ةٌ وَعِشْرُونَ",
+        "ثَلَا…ونَ"
+      ],
+      "solutions": [
+        "سَبْعَةٌ وَعِشْرُونَ",
+        "ثَمَانِيَةٌ وَعِشْرُونَ",
+        "سِتَّةٌ وَعِشْرُونَ",
+        "تِسْعَةٌ وَعِشْرُونَ",
+        "ثَلَاثُونَ"
+      ],
+      "hint": "Write the missing letter, and then put the numbers in the correct order."
+    },
+    {
+      "kind": "order",
+      "title": "Order words",
+      "items": [
+        "سِتَّةٌ وَعِشْرُونَ",
+        "سَبْعَةٌ وَعِشْرُونَ",
+        "ثَمَانِيَةٌ وَعِشْرُونَ",
+        "تِسْعَةٌ وَعِشْرُونَ",
+        "ثَلَاثُونَ"
+      ],
+      "layout": [
+        1,
+        2,
+        0,
+        3,
+        4
+      ],
+      "prompt": "رَتِّبِ الْأَرْقَامَ",
+      "hint": "Put the completed words in order.",
+      "progressKey": "wordOrder"
     }
   ]
 }

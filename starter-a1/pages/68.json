@@ -101,7 +101,8 @@
           ]
         ]
       ],
-      "media": "handshake sun walk women"
+      "media": "handshake sunset outdoors morning",
+      "hint": "Look, listen and notice."
     },
     {
       "kind": "dialog",
@@ -198,7 +199,8 @@
           ]
         ]
       ],
-      "media": "handshake sun walk women"
+      "media": "handshake sunset outdoors morning",
+      "hint": "Listen and repeat."
     },
     {
       "kind": "dialog",
@@ -272,7 +274,11 @@
           ]
         ]
       ],
-      "media": "handshake sun walk women"
+      "media": "handshake sunset outdoors morning",
+      "reverseTurns": [
+        2
+      ],
+      "hint": "Read."
     },
     {
       "kind": "dialog",
@@ -346,7 +352,8 @@
           ]
         ]
       ],
-      "media": "handshake sun walk women"
+      "media": "handshake sunset outdoors morning",
+      "hint": "Practice with your partner. Choose a voice, then reveal your line."
     },
     {
       "kind": "match",
@@ -362,24 +369,38 @@
         "صَبَاحُ النُّورِ.",
         "إِلَى اللِّقَاءِ.",
         "مَسَاءُ النُّورِ.",
-        "وَعَلَيْكُمُ السَّلَامُ وَرَحْمَةُ اللهِ."
+        "وَعَلَيْكُمُ السَّلَامُ."
+      ],
+      "hint": "Match the proper expressions.",
+      "bankItems": [
+        "مَسَاءُ النُّورِ.",
+        "وَعَلَيْكُمُ السَّلَامُ.",
+        "صَبَاحُ النُّورِ.",
+        "إِلَى اللِّقَاءِ."
       ]
     },
     {
       "kind": "choice",
       "title": "Complete",
-      "prompt": "اِمْلَأِ الْفَرَاغَ بِالْمُنَاسِبِ",
+      "prompt": "اِمْلَأِ الْفَرَاغَاتِ بِالْمُنَاسِبِ",
       "items": [
-        "صباح الخير • النور|مساء الخير • السلام",
-        "عليكم • السلام|الخير • النور",
-        "مساء|صباح",
-        "اللقاء|الخير"
+        "صَبَاحُ الْخَيْرِ. • النُّورِ.|مَسَاءُ الْخَيْرِ. • السَّلَامُ.",
+        "عَلَيْكُمْ. • السَّلَامُ.|الْخَيْرِ. • النُّورِ.",
+        "مَسَاءُ|صَبَاحُ",
+        "اللِّقَاءِ.|الْخَيْرِ."
       ],
       "questions": [
-        "… • صَبَاحُ …",
-        "السَّلَامُ … • وَعَلَيْكُمُ …",
-        "… الْخَيْرِ • مَسَاءُ النُّورِ",
-        "مَعَ السَّلَامَةِ • إِلَى …"
+        "…　•　صَبَاحُ …",
+        "السَّلَامُ …　•　وَعَلَيْكُمُ …",
+        "… الْخَيْرِ.　•　مَسَاءُ النُّورِ.",
+        "مَعَ السَّلَامَةِ.　•　إِلَى …"
+      ],
+      "hint": "Fill in the blanks.",
+      "solutions": [
+        "صَبَاحُ الْخَيْرِ.　•　صَبَاحُ النُّورِ.",
+        "السَّلَامُ عَلَيْكُمْ.　•　وَعَلَيْكُمُ السَّلَامُ.",
+        "مَسَاءُ الْخَيْرِ.　•　مَسَاءُ النُّورِ.",
+        "مَعَ السَّلَامَةِ.　•　إِلَى اللِّقَاءِ."
       ]
     }
   ],

@@ -34,7 +34,9 @@
         "ر",
         "ز",
         "و"
-      ]
+      ],
+      "section": "الْكِتَابَةُ",
+      "hint": "Look and notice."
     },
     {
       "kind": "join",
@@ -51,9 +53,11 @@
         "زيت",
         "ذنب",
         "يذرأ",
-        "بئر",
+        "بتر",
         "ورود"
-      ]
+      ],
+      "section": "الْكِتَابَةُ",
+      "hint": "Join the letters to form words."
     }
   ]
 }
