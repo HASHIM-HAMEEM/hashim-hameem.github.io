@@ -1,0 +1,332 @@
+[
+  {
+    "n": 1,
+    "end": 1,
+    "ar": "كِتَابُ التَّدْرِيبَاتِ",
+    "en": "Workbook"
+  },
+  {
+    "n": 2,
+    "end": 2,
+    "ar": "بروج للنشر والتوزيع",
+    "en": "Publication details"
+  },
+  {
+    "n": 3,
+    "end": 3,
+    "ar": "مُقَدِّمَةٌ",
+    "en": "Introduction"
+  },
+  {
+    "n": 4,
+    "end": 4,
+    "ar": "أهداف السِّلسلة",
+    "en": "Aims and levels"
+  },
+  {
+    "n": 5,
+    "end": 5,
+    "ar": "محتويات كل مستوى",
+    "en": "Course materials"
+  },
+  {
+    "n": 6,
+    "end": 6,
+    "ar": "تنظيم الكتاب",
+    "en": "Book structure"
+  },
+  {
+    "n": 7,
+    "end": 7,
+    "ar": "التَّعَارُفُ",
+    "en": "Introductions"
+  },
+  {
+    "n": 8,
+    "end": 9,
+    "ar": "مُحْتَوَيَاتُ كِتَابِ التَّدْرِيبَاتِ",
+    "en": "Table of contents"
+  },
+  {
+    "n": 10,
+    "end": 11,
+    "ar": "التَّهْيِئَةُ اللُّغَوِيَّةُ",
+    "en": "Preparation to Arabic"
+  },
+  {
+    "n": 12,
+    "end": 12,
+    "ar": "أَشْخَاصٌ وَوَظَائِفُ",
+    "en": "People and occupations"
+  },
+  {
+    "n": 13,
+    "end": 13,
+    "ar": "أَشْخَاصٌ وَوَظَائِفُ",
+    "en": "People and occupations"
+  },
+  {
+    "n": 14,
+    "end": 14,
+    "ar": "أَطْعِمَةٌ وَأَشْيَاءُ الصَّفِّ",
+    "en": "Food and classroom objects"
+  },
+  {
+    "n": 15,
+    "end": 15,
+    "ar": "أَطْعِمَةٌ وَأَشْيَاءُ الصَّفِّ",
+    "en": "Food and classroom objects"
+  },
+  {
+    "n": 16,
+    "end": 16,
+    "ar": "الْمَنْزِلُ وَالْمَلَابِسُ",
+    "en": "Household and clothes"
+  },
+  {
+    "n": 17,
+    "end": 17,
+    "ar": "الْمَنْزِلُ وَالْمَلَابِسُ",
+    "en": "Household and clothes"
+  },
+  {
+    "n": 18,
+    "end": 18,
+    "ar": "طَبِيعَةٌ وَحَيَوَانَاتٌ وَأَشْيَاءُ شَخْصِيَّةٌ",
+    "en": "Nature, animals and personal belongings"
+  },
+  {
+    "n": 19,
+    "end": 19,
+    "ar": "طَبِيعَةٌ وَحَيَوَانَاتٌ وَأَشْيَاءُ شَخْصِيَّةٌ",
+    "en": "Nature, animals and personal belongings"
+  },
+  {
+    "n": 20,
+    "end": 21,
+    "ar": "الْمَدْخَلُ الصَّوْتِيُّ",
+    "en": "Introduction to Pronunciation"
+  },
+  {
+    "n": 22,
+    "end": 22,
+    "ar": "الْحُرُوفُ الْهِجَائِيَّةُ",
+    "en": "The Arabic alphabet"
+  },
+  {
+    "n": 23,
+    "end": 23,
+    "ar": "أَشْكَالُ كِتَابَةِ الْحُرُوفِ",
+    "en": "The formation of letters"
+  },
+  {
+    "n": 24,
+    "end": 24,
+    "ar": "أَشْكَالُ كِتَابَةِ الْحُرُوفِ",
+    "en": "Making words"
+  },
+  {
+    "n": 25,
+    "end": 25,
+    "ar": "الْحَرَكَاتُ الْقَصِيرَةُ",
+    "en": "Short vowels"
+  },
+  {
+    "n": 26,
+    "end": 26,
+    "ar": "السُّكُونُ",
+    "en": "Short vowels and sukūn"
+  },
+  {
+    "n": 27,
+    "end": 27,
+    "ar": "الْحَرَكَاتُ الطَّوِيلَةُ (حُرُوفُ الْمَدِّ)",
+    "en": "Long vowels"
+  },
+  {
+    "n": 28,
+    "end": 28,
+    "ar": "الشَّدَّةُ",
+    "en": "Long vowels and shadda"
+  },
+  {
+    "n": 29,
+    "end": 29,
+    "ar": "الشَّدَّةُ",
+    "en": "Doubling letters"
+  },
+  {
+    "n": 30,
+    "end": 30,
+    "ar": "التَّنْوِينُ",
+    "en": "Tanwīn"
+  },
+  {
+    "n": 31,
+    "end": 31,
+    "ar": "حُرُوفٌ وَكَلِمَاتٌ وَصُوَرٌ",
+    "en": "Letters, words and pictures"
+  },
+  {
+    "n": 32,
+    "end": 32,
+    "ar": "حُرُوفٌ وَكَلِمَاتٌ وَصُوَرٌ",
+    "en": "Letters, words and pictures"
+  },
+  {
+    "n": 33,
+    "end": 33,
+    "ar": "الْحُرُوفُ الشَّمْسِيَّةُ وَالْحُرُوفُ الْقَمَرِيَّةُ",
+    "en": "Sun and moon letters"
+  },
+  {
+    "n": 34,
+    "end": 34,
+    "ar": "الْحُرُوفُ الْمُتَشَابِهَةُ فِي النُّطْقِ",
+    "en": "Frequently confused letters"
+  },
+  {
+    "n": 35,
+    "end": 35,
+    "ar": "الْحُرُوفُ الْمُتَشَابِهَةُ فِي النُّطْقِ",
+    "en": "Frequently confused letters"
+  },
+  {
+    "n": 36,
+    "end": 37,
+    "ar": "تَرَاكِيبُ وَمُفْرَدَاتٌ هَامَّةٌ",
+    "en": "Some essential vocabulary and structures"
+  },
+  {
+    "n": 38,
+    "end": 38,
+    "ar": "هَذَا وَهَذِهِ",
+    "en": "This • masculine and feminine"
+  },
+  {
+    "n": 39,
+    "end": 39,
+    "ar": "الْأَعْدَادُ  ٠ – ٥",
+    "en": "Numbers 0–5"
+  },
+  {
+    "n": 40,
+    "end": 40,
+    "ar": "مَنْ؟ مَا؟",
+    "en": "Who? What?"
+  },
+  {
+    "n": 41,
+    "end": 41,
+    "ar": "الْأَعْدَادُ  ٦ – ١٠",
+    "en": "Numbers 6–10"
+  },
+  {
+    "n": 42,
+    "end": 42,
+    "ar": "هَلْ؟ نَعَمْ / لَا",
+    "en": "Yes/No questions"
+  },
+  {
+    "n": 43,
+    "end": 43,
+    "ar": "الْأَعْدَادُ  ١١ – ١٥",
+    "en": "Numbers 11–15"
+  },
+  {
+    "n": 44,
+    "end": 44,
+    "ar": "أَنَا، أَنْتَ، أَنْتِ، هُوَ، هِيَ",
+    "en": "Pronouns"
+  },
+  {
+    "n": 45,
+    "end": 45,
+    "ar": "الْأَعْدَادُ  ١٦ – ٢٠",
+    "en": "Numbers 16–20"
+  },
+  {
+    "n": 46,
+    "end": 46,
+    "ar": "الْوَاوُ (وَ)",
+    "en": "The conjunction “and”"
+  },
+  {
+    "n": 47,
+    "end": 47,
+    "ar": "الْأَعْدَادُ  ٢١ – ٢٥",
+    "en": "Numbers 21–25"
+  },
+  {
+    "n": 48,
+    "end": 48,
+    "ar": "هُنَا وَهُنَاكَ",
+    "en": "Here / There"
+  },
+  {
+    "n": 49,
+    "end": 49,
+    "ar": "الْأَعْدَادُ  ٢٦ – ٣٠",
+    "en": "Numbers 26–30"
+  },
+  {
+    "n": 50,
+    "end": 50,
+    "ar": "أَيْنَ الْهَاتِفُ؟",
+    "en": "Where is the phone?"
+  },
+  {
+    "n": 51,
+    "end": 51,
+    "ar": "الْأَعْدَادُ  ١٠ – ١٠٠",
+    "en": "Numbers 10–100"
+  },
+  {
+    "n": 52,
+    "end": 52,
+    "ar": "الصِّفَاتُ",
+    "en": "Adjectives"
+  },
+  {
+    "n": 53,
+    "end": 53,
+    "ar": "الْأَلْوَانُ",
+    "en": "Colors"
+  },
+  {
+    "n": 54,
+    "end": 54,
+    "ar": "أَيَّامُ الْأُسْبُوعِ",
+    "en": "Days and Hijri months"
+  },
+  {
+    "n": 55,
+    "end": 55,
+    "ar": "شُهُورُ السَّنَةِ – فُصُولُ السَّنَةِ",
+    "en": "Months and seasons"
+  },
+  {
+    "n": 56,
+    "end": 57,
+    "ar": "التَّعَارُفُ",
+    "en": "Making acquaintance"
+  },
+  {
+    "n": 58,
+    "end": 58,
+    "ar": "التَّحِيَّاتُ وَالْوَدَاعُ",
+    "en": "Greetings and farewells"
+  },
+  {
+    "n": 59,
+    "end": 59,
+    "ar": "التَّرْحِيبُ وَالسُّؤَالُ عَنِ الْحَالِ",
+    "en": "Greetings"
+  },
+  {
+    "n": 60,
+    "end": 60,
+    "ar": "السُّؤَالُ عَنِ الِاسْمِ وَالْبَلَدِ",
+    "en": "Names and nationalities"
+  }
+]

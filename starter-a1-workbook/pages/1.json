@@ -1,0 +1,22 @@
+{
+  "type": "front",
+  "en": "Workbook",
+  "ar": "كِتَابُ التَّدْرِيبَاتِ",
+  "a": [],
+  "layout": "title",
+  "title": "التكلم",
+  "latin": "At-Takallum",
+  "subtitle": "سِلْسِلَةٌ مُتَكَامِلَةٌ فِي تَعْلِيمِ الْعَرَبِيَّةِ لِلنَّاطِقِينَ بِغَيْرِهَا",
+  "english": "A Comprehensive Modern Arabic Course",
+  "level": [
+    "STARTER",
+    "A-1",
+    "التَّمْهِيدِيّ"
+  ],
+  "credit": "إعداد وتأليف",
+  "authors": [
+    "صابر المشرفي",
+    "سعاد الخولي",
+    "أبو أويس محمود"
+  ]
+}

@@ -1,0 +1,1026 @@
+/* The screen between the page controls and the audio transport. */
+:root {
+  --success: #91e6c8;
+  --again: #ffada0;
+}
+.practice main {
+  width: min(100%, 1640px);
+  margin-inline: auto;
+  padding-inline: var(--edge);
+}
+.exercise,
+.studio,
+.questionArea,
+.listenTools {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+.exercise,
+.studio {
+  flex: 1;
+  width: 100%;
+}
+.lessonHead {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4vw;
+  border-bottom: 1px solid var(--line);
+  padding: clamp(12px, 2vh, 32px) 0;
+}
+.eyebrow {
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.eyebrow span {
+  opacity: 0.65;
+  margin-inline: 0.3em;
+}
+.lessonHead p {
+  color: #e0e6ee;
+  margin: 0.35em 0 0;
+  max-width: 48ch;
+}
+.directions {
+  font-size: clamp(25px, 2.35vw, 41px);
+  text-align: right;
+  line-height: 1.55;
+  max-width: 58%;
+  flex-shrink: 0;
+}
+.studio {
+  justify-content: center;
+  gap: clamp(12px, 2.3vh, 30px);
+  text-align: center;
+  padding: clamp(14px, 2vh, 28px) 0;
+}
+.studio > * {
+  max-width: 100%;
+}
+.verify:has(.bottomLine:empty),
+.verify:has(.bottomLine > :only-child:empty):not(:has(.answerHint)),
+.bottomLine > :empty {
+  display: none;
+}
+.bottomLine,
+.feedback,
+.model,
+.listenRow,
+.truefalse,
+.ribbon,
+.numbers,
+.padbar,
+.chain,
+.tray,
+.assembly {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+}
+.bottomLine,
+.chain,
+.tray,
+.model {
+  flex-wrap: wrap;
+}
+.feedback {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.feedback.right {
+  color: var(--success);
+}
+.feedback.miss,
+.feedback.ink {
+  color: var(--again);
+}
+.answerHint,
+.resultword {
+  color: var(--gold);
+  font-size: clamp(26px, 2.4vw, 42px);
+  line-height: 1.6;
+}
+.answerHint {
+  margin-bottom: 8px;
+}
+button.muted,
+.padbar button,
+.assembly button {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--line);
+}
+.ribbon {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+  width: 100%;
+  gap: 6px;
+}
+.numbers {
+  position: relative;
+  justify-content: flex-start;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  padding: 4px;
+  gap: 6px;
+}
+.numbers button {
+  padding: 2px;
+  border: 2px solid transparent;
+  color: #cad8e7;
+  position: relative;
+  flex: none;
+}
+.numbers button:has(img) {
+  width: clamp(54px, 6vw, 96px);
+  height: clamp(44px, 4vw, 66px);
+  align-items: end;
+  justify-content: start;
+  text-shadow: 0 1px 5px #000;
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  isolation: isolate;
+  padding: 4px 7px;
+}
+.numbers img,
+.numbers button:has(img)::before {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: 5px;
+}
+.numbers button:has(img)::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(35deg, #000c, transparent 55%);
+}
+.numbers .seen::after,
+.tabs .complete::before {
+  content: "";
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  border-radius: 50%;
+  width: 7px;
+  height: 7px;
+  background: var(--success);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+.numbers .now,
+.chain .now {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: #ffd15b14;
+}
+.solo,
+.bench.illustrated {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 70px);
+  width: min(94%, 142vh);
+}
+.solo {
+  max-width: 1240px;
+}
+.bigPicture,
+.framePic,
+.drawing,
+.nearScene button,
+.options .choice,
+.reference img {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  padding: 0;
+  background: #030b14;
+  width: 100%;
+}
+.bigPicture {
+  height: clamp(245px, 46dvh, 630px);
+}
+.bigPicture > svg,
+.framePic > svg,
+.opener button svg {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  border-radius: 50%;
+  background: #0008;
+  padding: 14px;
+  width: 50px;
+  height: 50px;
+  backdrop-filter: blur(6px);
+}
+.bigPicture:has(video:not(:paused)) svg,
+.framePic:has(video:not(:paused)) svg {
+  opacity: 0;
+}
+.listenTools {
+  gap: clamp(15px, 2.5vh, 38px);
+}
+button.soundbtn {
+  color: var(--ink);
+  background: var(--gold);
+  border-radius: 40px;
+  font-weight: 700;
+  padding: 12px 23px;
+}
+button.soundbtn:hover {
+  color: var(--ink);
+  background: #ffe69e;
+}
+button.soundbtn.running svg {
+  animation: spin 1.6s infinite linear;
+}
+@keyframes spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+.truefalse {
+  width: 100%;
+}
+.truefalse .choice {
+  flex: 1;
+  flex-direction: column;
+  min-height: 120px;
+  font-weight: 650;
+}
+.truefalse .choice svg {
+  width: 44px;
+  height: 44px;
+}
+.truefalse .choice:first-child svg {
+  color: var(--success);
+}
+.truefalse .choice:last-child svg {
+  color: var(--again);
+}
+.options {
+  display: grid;
+  gap: clamp(7px, 1.3vh, 16px);
+  width: min(100%, 93dvh);
+}
+.options.length1 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 160dvh);
+  gap: 1.4vw;
+}
+.options.length2 {
+  width: min(100%, 70dvh);
+}
+.options .choice {
+  border-radius: 8px;
+  display: block;
+}
+.reel {
+  display: flex;
+  gap: 3px;
+  height: clamp(100px, 14dvh, 215px);
+}
+.reel video {
+  min-width: 0;
+  flex: 1;
+}
+.length1 .reel {
+  height: clamp(210px, 34dvh, 450px);
+}
+.options b,
+.options svg {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: grid;
+  place-items: center;
+  background: #000a;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font: 700 20px/1 Naskh;
+  backdrop-filter: blur(6px);
+}
+.options .choice svg {
+  right: auto;
+  left: 6px;
+  color: var(--ink);
+  background: var(--success);
+  padding: 6px;
+}
+.choice,
+.tray button,
+.quizGrid button {
+  background: #789bb11c;
+  border: 1px solid var(--line);
+}
+.choice:hover,
+.tray button:not(:disabled):hover,
+.quizGrid button:not(:disabled):hover {
+  border-color: var(--gold);
+  background-color: #a2cbf125;
+}
+.choice.picked,
+.tray .picked,
+.quizGrid .marked,
+.choice.right,
+.choice.retrying {
+  border-color: currentColor;
+  box-shadow: inset 0 0 0 1px currentColor;
+  color: var(--gold);
+  background-color: #ffd15b10;
+}
+.choice.right {
+  color: var(--success);
+  background-color: #58d3a921;
+}
+.choice.retrying {
+  color: var(--again);
+  background-color: #e8684d15;
+}
+.options .choice:is(.right, .retrying) {
+  outline: 2px solid currentColor;
+}
+.bench {
+  width: 100%;
+}
+.bench.illustrated {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  width: min(100%, 1300px);
+}
+.framePic,
+.drawing {
+  aspect-ratio: 1.57;
+}
+.framePic.mono video {
+  filter: grayscale(1);
+}
+.studyArt {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.arrive {
+  animation: settle 0.75s ease-out both;
+}
+@keyframes settle {
+  0% {
+    transform: translateY(-18px);
+    opacity: 0.35;
+  }
+  65% {
+    transform: translateY(3px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+.nearScene,
+.reference {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  align-items: start;
+}
+.nearScene .near {
+  flex: 1.5;
+}
+.nearScene .far {
+  flex: 1;
+}
+.nearScene button {
+  flex-direction: column;
+  gap: 2px;
+}
+.nearScene video {
+  aspect-ratio: 1.2;
+}
+.reference {
+  max-width: 740px;
+}
+.reference img {
+  width: 0;
+  flex: 1;
+  aspect-ratio: 1.55;
+}
+.questionArea {
+  gap: clamp(12px, 2.6vh, 36px);
+  width: 100%;
+}
+.model {
+  color: #fada8d;
+  line-height: 1.4;
+  gap: 5px 16px;
+}
+.model small {
+  font-size: 0.8rem;
+}
+.model [lang] {
+  font-size: clamp(23px, 2vw, 34px);
+}
+.focusText,
+.assembly [lang] {
+  font-size: clamp(38px, 3.7vw, 74px);
+  line-height: 1.55;
+}
+.focusText.glyph {
+  font-size: clamp(62px, 5.5vw, 104px);
+}
+.tray {
+  width: min(100%, 1100px);
+  gap: clamp(7px, 1vw, 16px);
+}
+.tray button,
+.quizGrid button {
+  min-width: clamp(64px, 6.2vw, 96px);
+  padding: 6px clamp(14px, 1.8vw, 32px);
+  max-width: 100%;
+}
+.tray [lang],
+.quizGrid [lang] {
+  font-size: clamp(30px, 2.35vw, 46px);
+}
+.ask [lang],
+.many [lang] {
+  font-size: clamp(25px, 1.98vw, 36px);
+}
+.many {
+  max-width: 980px;
+}
+.many button,
+.ask button {
+  padding: 6px 16px;
+}
+.tray.order,
+.quizGrid {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  max-width: 900px;
+}
+.quizGrid {
+  grid-template-columns: repeat(auto-fit, minmax(min(108px, 26vw), 1fr));
+  gap: 10px;
+  width: 100%;
+}
+.quizGrid button,
+.tray.order button {
+  min-width: 0;
+  padding: 2px;
+}
+.quizGrid.mark .marked {
+  border-radius: 60px;
+}
+.quizGrid.underline .marked,
+.k-multi .under .picked {
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+  border-radius: 5px;
+}
+.quizGrid .marked:disabled {
+  opacity: 0.82;
+}
+.chain {
+  width: min(100%, 1050px);
+  gap: 6px 12px;
+  color: #c8d7e8;
+}
+.chain button {
+  padding: 1px 9px;
+  border: 1px solid var(--line);
+}
+.chain [lang] {
+  font-size: clamp(22px, 1.8vw, 36px);
+}
+.k-order .chain {
+  gap: 3px;
+}
+.k-order .chain button {
+  padding: 0;
+  min-width: 32px;
+}
+.tray.dots button {
+  flex-direction: column;
+  gap: 2px;
+}
+.dotSample {
+  display: block;
+  width: 56px;
+  height: 50px;
+  position: relative;
+}
+.dotSample:before {
+  content: "";
+  background: currentColor;
+  width: 100%;
+  height: 4px;
+  position: absolute;
+  left: 0;
+  top: 24px;
+  border-radius: 5px;
+}
+.dotSample i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  position: absolute;
+  top: 9px;
+  left: 24px;
+}
+.d1 i,
+.d3 i {
+  top: 34px;
+}
+.d2 i,
+.d3 i,
+.d4 i {
+  left: 18px;
+  box-shadow: 12px 0;
+}
+.d4 i {
+  box-shadow:
+    12px 0,
+    6px -10px;
+  top: 12px;
+}
+.d5 i {
+  display: none;
+}
+.dots small {
+  font-size: 0.8rem;
+}
+.writing {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  align-items: center;
+  gap: 5vw;
+  width: min(100%, 1180px);
+}
+.writingModel [lang] {
+  font-size: clamp(46px, 5.4vw, 95px);
+}
+.paper {
+  aspect-ratio: 110/37;
+  user-select: none;
+}
+.paper .ghost {
+  font-size: clamp(36px, 5.6vw, 98px);
+  line-height: 1.25;
+}
+.ghost.off {
+  opacity: 0;
+}
+.padbar {
+  gap: 6px;
+  margin-top: 7px;
+}
+.answerBox {
+  width: min(100%, 690px);
+}
+.writeLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 2px solid var(--gold);
+  background: #0a162593;
+  border-radius: 10px 10px 0 0;
+  padding: 3px 8px;
+}
+.writeLine:focus-within {
+  background: #15283b;
+}
+.writeLine input {
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  font-size: clamp(29px, 2.45vw, 52px);
+  border: none;
+  background: none;
+  padding: 4px 12px;
+  caret-color: var(--gold);
+  border-radius: 4px;
+}
+.arabicKeys {
+  white-space: nowrap;
+  color: var(--gold);
+  gap: 6px;
+}
+.arabicKeys span {
+  font-size: 1.28rem;
+}
+.arabicKeys svg {
+  width: 17px;
+}
+.keyset {
+  margin-top: 12px;
+}
+.keyset > div {
+  display: flex;
+  gap: 3px;
+  margin: 4px 0;
+  justify-content: center;
+}
+.keyset button {
+  padding: 0;
+  min-width: 0;
+  max-width: 9%;
+  flex: auto;
+  border-radius: 5px;
+  background: #31455b;
+}
+.keyset button:last-child:first-child {
+  max-width: 100%;
+}
+.keyset > div:last-child button {
+  max-width: 30%;
+  font-size: 0.9rem;
+}
+.keyset [lang] {
+  font-size: 24px;
+}
+.bookaudio span {
+  white-space: nowrap;
+}
+.opener button {
+  position: relative;
+}
+.jumpers b {
+  color: var(--gold);
+}
+.jumpers svg {
+  width: 16px;
+}
+.sectionline {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.story .prompt {
+  line-height: 1.45;
+}
+@media (max-width: 950px) {
+  .story .prompt {
+    font-size: 2.3rem;
+  }
+  .opener {
+    grid-auto-rows: 13vh;
+  }
+  .opening {
+    gap: 3vw;
+  }
+  .lessonHead {
+    gap: 2vw;
+  }
+  .bookaudio span {
+    display: none;
+  }
+  .bench.illustrated,
+  .solo {
+    width: 100%;
+    gap: 20px;
+  }
+  .truefalse .choice {
+    min-width: 0;
+  }
+}
+@media (max-width: 720px) {
+  .opening {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 16px;
+  }
+  .opener {
+    grid-auto-rows: clamp(60px, 10dvh, 110px);
+    gap: 3px;
+  }
+  .story h1 {
+    font-size: 1.2em;
+  }
+  .story .prompt {
+    margin-top: 4px;
+  }
+  .story .jumpers {
+    margin: 14px auto;
+  }
+  .jumpers button {
+    font-size: 12px;
+    gap: 6px;
+    flex-grow: 1;
+    padding: 4px 8px;
+  }
+  .lessonHead {
+    display: block;
+    text-align: center;
+    padding: 9px 0;
+  }
+  .eyebrow {
+    display: none;
+  }
+  .lessonHead p {
+    margin: 0 auto 5px;
+    font-size: 14px;
+  }
+  .directions {
+    font-size: 23px;
+    max-width: none;
+    text-align: center;
+  }
+  .studio {
+    padding: 14px 0;
+    gap: 14px;
+  }
+  .solo,
+  .bench.illustrated,
+  .writing {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+  .bigPicture,
+  .framePic,
+  .drawing,
+  .nearScene {
+    width: min(100%, 54dvh);
+    height: auto;
+    aspect-ratio: 1.58;
+    justify-self: center;
+  }
+  .listenTools {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 10px 16px;
+  }
+  .truefalse {
+    gap: 8px;
+  }
+  .truefalse .choice {
+    gap: 4px;
+    min-height: 63px;
+    font-size: 13px;
+    padding: 6px;
+  }
+  .truefalse .choice svg {
+    width: 25px;
+    height: 25px;
+  }
+  .listenTools > :last-child {
+    grid-column: 1/-1;
+  }
+  button.soundbtn {
+    padding: 10px 14px;
+    gap: 7px;
+    font-size: 14px;
+  }
+  .options {
+    width: min(100%, 54dvh);
+    gap: 9px;
+  }
+  .options.length1 {
+    width: 100%;
+    gap: 6px;
+  }
+  .length1 .reel {
+    height: clamp(125px, 35vw, 200px);
+  }
+  .reel {
+    height: clamp(82px, min(30vw, 13dvh), 175px);
+  }
+  .listenRow {
+    gap: 18px;
+  }
+  .listenRow small {
+    text-align: left;
+    font-size: 13px;
+  }
+  .options b,
+  .options .choice svg {
+    width: 22px;
+    height: 22px;
+    font-size: 15px;
+    top: 4px;
+    right: 4px;
+  }
+  .options .choice svg {
+    left: 4px;
+    right: auto;
+    padding: 3px;
+  }
+  .resultword {
+    font-size: 22px;
+  }
+  .bottomLine {
+    gap: 5px 12px;
+  }
+  .bottomLine button.primary {
+    min-height: 44px;
+    padding: 8px 16px;
+  }
+  .ribbon {
+    padding: 6px 0;
+    gap: 2px;
+  }
+  .ribbon > button {
+    padding: 3px;
+    min-width: 34px;
+  }
+  .numbers {
+    gap: 4px;
+  }
+  .numbers button {
+    min-width: 40px;
+  }
+  .model {
+    gap: 3px 9px;
+  }
+  .model [lang] {
+    font-size: 21px;
+  }
+  .tray {
+    gap: 7px;
+  }
+  .tray button {
+    padding: 4px 12px;
+    min-width: 52px;
+  }
+  .tray [lang] {
+    font-size: 26px;
+  }
+  .many button,
+  .ask button {
+    padding: 3px 9px;
+  }
+  .many [lang],
+  .ask [lang] {
+    font-size: 22px;
+  }
+  .tray.order button {
+    min-width: 0;
+    padding: 0;
+  }
+  .tray.order {
+    gap: 3px;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+  }
+  .tray.dots button {
+    width: 30%;
+    padding-inline: 2px;
+  }
+  .dots small {
+    font-size: 11px;
+  }
+  .chain {
+    gap: 4px;
+  }
+  .chain button {
+    padding: 0 7px;
+  }
+  .chain [lang] {
+    font-size: 20px;
+  }
+  .k-order .chain button {
+    min-width: 26px;
+    min-height: 34px;
+  }
+  .focusText,
+  .assembly [lang] {
+    font-size: 32px;
+  }
+  .focusText.glyph {
+    font-size: 54px;
+  }
+  .quizGrid {
+    gap: 6px;
+  }
+  .writingModel {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 10px;
+  }
+  .writingModel [lang] {
+    font-size: 44px;
+  }
+  .paper .ghost {
+    font-size: 10vw;
+  }
+  .feedback {
+    font-size: 13px;
+  }
+  .questionArea {
+    gap: 14px;
+  }
+  .writeLine input {
+    font-size: 27px;
+    padding: 3px;
+  }
+  .keyset button {
+    min-height: 43px;
+  }
+  .keyset > div {
+    gap: 2px;
+  }
+  .keyset [lang] {
+    font-size: 22px;
+  }
+  .practice main {
+    padding-inline: 12px;
+  }
+  #meter {
+    gap: 2px;
+  }
+  .bookaudio span {
+    display: none;
+  }
+}
+@media (max-width: 380px) {
+  #meter {
+    display: none;
+  }
+  .tabs button {
+    font-size: 12px;
+  }
+  .truefalse .choice {
+    min-width: 0;
+  }
+  .listenTools {
+    gap: 9px;
+  }
+  .bottomLine {
+    gap: 4px;
+  }
+  .bottomLine .muted {
+    padding-inline: 4px;
+  }
+  .padbar button {
+    padding: 6px;
+  }
+  .opener button svg,
+  .bigPicture > svg,
+  .framePic > svg {
+    width: 36px;
+    height: 36px;
+    bottom: 8px;
+    left: 8px;
+    padding: 8px;
+  }
+}
+
+.distinguish {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+@media (max-width: 720px) {
+  .distinguish small {
+    font-size: 12px;
+  }
+}
+.arabicKeys {
+  flex: none;
+}
+.arabicKeys [lang] {
+  white-space: nowrap;
+}
+.tray.months {
+  display: flex;
+  max-width: 810px;
+}
+.tray.months button {
+  padding-inline: 14px;
+}
+.tray button.placed {
+  color: #a1bbce;
+  border-color: transparent;
+  background-color: #060f1d44;
+}
+.tray [lang],
+.chain [lang],
+.quizGrid [lang] {
+  overflow-wrap: normal;
+}
+.k-order:has(.months) .chain button {
+  padding-inline: 5px;
+}
+@media (max-width: 720px) {
+  .tray.months button {
+    padding-inline: 9px;
+  }
+}
+.quizGrid button.retrying {
+  outline: 2px dashed var(--again);
+}
+.numbers button.sample:before {
+  content: "";
+  width: 14px;
+  height: 2px;
+  background: var(--gold);
+  position: absolute;
+  bottom: 0;
+}

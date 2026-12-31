@@ -1,0 +1,183 @@
+{
+  "ar": "الْأَلْوَانُ",
+  "en": "Colors",
+  "tasks": [
+    {
+      "no": 1,
+      "title": "Guess",
+      "prompt": "خَمِّنِ اللَّوْنَ وَاكْتُبْهُ تَحْتَ الصُّورَةِ",
+      "hint": "Guess the color then label each picture.",
+      "kind": "text",
+      "rows": [
+        {
+          "q": "",
+          "a": "أَخْضَر",
+          "pic": "cucumber",
+          "gray": true,
+          "also": []
+        },
+        {
+          "q": "",
+          "a": "أَحْمَر",
+          "pic": "tomato",
+          "gray": true,
+          "also": []
+        },
+        {
+          "q": "",
+          "a": "أَصْفَر",
+          "pic": "lemon",
+          "gray": true,
+          "also": []
+        },
+        {
+          "q": "",
+          "a": "أَسْوَد",
+          "pic": "darkolives",
+          "gray": true,
+          "also": [
+            "أَخْضَر"
+          ]
+        },
+        {
+          "q": "",
+          "a": "بُرْتُقَالِيّ",
+          "pic": "orange",
+          "gray": true,
+          "also": []
+        },
+        {
+          "q": "",
+          "a": "بَنَفْسَجِيّ",
+          "pic": "aubergine",
+          "gray": true,
+          "also": [
+            "أَسْوَد"
+          ]
+        }
+      ],
+      "given": [
+        0
+      ],
+      "tip": "Look at the olives in the centre. Green and black are both accepted here. The film reveals the colours after a correct guess."
+    },
+    {
+      "no": 2,
+      "title": "Build",
+      "prompt": "رَتِّبِ الْحُرُوفَ لِتُكَوِّنَ لَوْنًا كَمَا فِي الْمِثَالِ",
+      "hint": "Join the letters to make words.",
+      "kind": "build",
+      "rows": [
+        {
+          "q": "",
+          "a": "زَرْقَاءُ",
+          "options": [
+            "ءُ",
+            "زَ",
+            "رْ",
+            "ا",
+            "قَ"
+          ]
+        },
+        {
+          "q": "",
+          "a": "أَسْوَدُ",
+          "options": [
+            "سْ",
+            "أَ",
+            "دُ",
+            "وَ"
+          ]
+        },
+        {
+          "q": "",
+          "a": "بُنِّيٌّ",
+          "options": [
+            "يٌّ",
+            "بُ",
+            "نِّ"
+          ]
+        },
+        {
+          "q": "",
+          "a": "بَنَفْسَجِيٌّ",
+          "options": [
+            "فْ",
+            "بَ",
+            "يٌّ",
+            "نَ",
+            "جِ",
+            "سَ"
+          ]
+        },
+        {
+          "q": "",
+          "a": "بُرْتُقَالِيٌّ",
+          "options": [
+            "قَ",
+            "بُ",
+            "يٌّ",
+            "تُ",
+            "ا",
+            "رْ",
+            "لِ"
+          ]
+        },
+        {
+          "q": "",
+          "a": "بَيْضَاءُ",
+          "options": [
+            "ا",
+            "يْ",
+            "ضَ",
+            "ءُ",
+            "بَ"
+          ]
+        }
+      ],
+      "model": "ضُ – بْ – أَ – يَ  ←  أَبْيَضُ",
+      "tip": "Start on the right. Tap the letters to assemble the word, then check it."
+    },
+    {
+      "no": 3,
+      "title": "Feminine",
+      "prompt": "هَاتِ مُؤَنَّثَ الْأَلْوَانِ الْآتِيَةِ كَمَا فِي الْمِثَالِ",
+      "hint": "Write the feminine forms.",
+      "kind": "text",
+      "rows": [
+        {
+          "q": "أَصْفَرُ",
+          "a": "صَفْرَاءُ"
+        },
+        {
+          "q": "بُنِّيٌّ",
+          "a": "بُنِّيَّةٌ"
+        },
+        {
+          "q": "أَزْرَقُ",
+          "a": "زَرْقَاءُ"
+        },
+        {
+          "q": "بُرْتُقَالِيٌّ",
+          "a": "بُرْتُقَالِيَّةٌ"
+        },
+        {
+          "q": "أَبْيَضُ",
+          "a": "بَيْضَاءُ"
+        },
+        {
+          "q": "بَنَفْسَجِيٌّ",
+          "a": "بَنَفْسَجِيَّةٌ"
+        },
+        {
+          "q": "أَخْضَرُ",
+          "a": "خَضْرَاءُ"
+        }
+      ],
+      "given": [
+        0
+      ]
+    }
+  ],
+  "a": []
+}
