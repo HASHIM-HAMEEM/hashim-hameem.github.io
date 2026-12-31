@@ -231,6 +231,20 @@ export function makePractice({
       `<div class="done">${praise}<p>${saved().length} / ${goal} practiced</p>${btn("advance", "Continue", "Continue" + icon("right"), "primary")}${btn("again", "Try again", icon("replay") + " Again")}</div>`;
   }
   function index(label = items) {
+    if (t.numbers && (title === "Count" || title === "Read numbers")) {
+      const cells = label.map((digit, k) =>
+        btn(
+          "item:" + k,
+          digit + " " + items[k],
+          ar(digit, "figure") + ar(items[k], "spelling"),
+          "cell " +
+            (k === i ? "selected " : "") +
+            (saved().includes(k) ? "visited" : ""),
+          k === i ? 'aria-current="true"' : "",
+        ),
+      );
+      return `<div class="index counting" dir="rtl">${cells.join("")}</div>`;
+    }
     const tight = kind === "sounds" || label.length > 15;
     return `<div class="index ${tight ? "compact" : ""} ${kind === "sounds" ? "sounds" : ""}" dir="rtl">${label.map((v, k) => btn("item:" + k, "Item " + (k + 1), ar(v), "cell " + (k === i ? "selected " : "") + (saved().includes(k) ? "visited" : ""))).join("")}</div>`;
   }

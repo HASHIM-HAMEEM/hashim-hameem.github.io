@@ -1,9 +1,13 @@
 @font-face {
   font-family: Inter;
+  font-weight: 100 900;
+  font-display: swap;
   src: url(fonts/inter.woff2);
 }
 @font-face {
   font-family: Naskh;
+  font-weight: 400 700;
+  font-display: swap;
   src: url(fonts/naskh.woff2);
 }
 :root {
@@ -1819,5 +1823,44 @@ video[data-film="police"] {
     )
     .index.compact {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Place the printed words beside their numerals only in study activities. */
+.stage .index.counting {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.stage .counting .cell {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 3px;
+  gap: 0;
+}
+.stage .counting .cell .figure {
+  font-size: clamp(30px, 3vw, 48px);
+  line-height: 1.45;
+}
+.stage .counting .cell .spelling {
+  font-size: clamp(19px, 1.7vw, 32px);
+  line-height: 1.75;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+@media (max-width: 660px) {
+  .stage .counting .cell {
+    padding: 4px 1px;
+  }
+  .stage .index.counting {
+    gap: 4px;
+  }
+  .stage .index.counting:has(.cell:nth-child(10)) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .stage .counting .cell .figure {
+    font-size: 25px;
+  }
+  .stage .counting .cell .spelling {
+    font-size: clamp(17px, 4.9vw, 21px);
   }
 }

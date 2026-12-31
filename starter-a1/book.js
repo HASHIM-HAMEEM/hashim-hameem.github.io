@@ -13,7 +13,8 @@ import {
   number,
 } from "./ui.js";
 import { createPlayer } from "./player.js";
-import { makePractice, help } from "./practice.js?v=2";
+import { makePractice, help } from "./practice.js?v=3";
+import { opening } from "./opening.js?v=3";
 import { gallery } from "./gallery.js";
 
 const header = $("header"),
@@ -22,7 +23,8 @@ const header = $("header"),
   dialog = $("dialog");
 const progress = storage.get("progress", {}),
   chapters = {
-    12: "Preparation to Arabic",
+    1: "Opening pages",
+    10: "Preparation to Arabic",
     20: "Pronunciation",
     42: "Vocabulary and structures",
     66: "Making acquaintance",
@@ -102,6 +104,7 @@ function showProgress() {
 }
 function clear() {
   player.stop();
+  $$("main video").forEach((video) => video.pause());
   activity?.destroy?.();
   activity = null;
   main.innerHTML = "";
@@ -113,9 +116,14 @@ function go(i) {
   if (pages[i]) location.hash = pages[i].n;
 }
 async function json(path) {
-  const r = await fetch(path + "?v=2");
+  const r = await fetch(path + "?v=3");
   if (!r.ok) throw Error(path);
   return r.json();
+}
+function pageNumber(value) {
+  return Number(
+    value.trim().replace(/[٠-٩۰-۹]/gu, (d) => String(d.charCodeAt(0) & 15)),
+  );
 }
 async function openPage() {
   const stamp = ++loadNo;
@@ -123,7 +131,14 @@ async function openPage() {
   clear();
   try {
     pages ||= await json("contents.json");
-    const number = Number(location.hash.slice(1)) || 12;
+    let route = location.hash.slice(1);
+    try {
+      route = decodeURIComponent(route);
+    } catch {
+      route = "1";
+    }
+    const [page, action] = route.split("/");
+    const number = pageNumber(page) || 1;
     idx = pages.findIndex((p) => number >= p.n && number <= p.end);
     if (idx < 0) idx = 0;
     n = pages[idx].n;
@@ -150,7 +165,12 @@ async function openPage() {
       ].map(([title, prompt, hint]) => ({ title, prompt, hint }));
     if (data.type === "intro")
       tasks = [{ title: "Section overview", prompt: data.ar }];
-    setup(number > n ? data.secondTab || 0 : 0, number > n ? data.divide : 0);
+    const target = tasks.findIndex((t) => t.title.toLowerCase() === action);
+    setup(
+      target >= 0 ? target : number > n ? data.secondTab || 0 : 0,
+      number > n ? data.divide : 0,
+      number > n,
+    );
   } catch (e) {
     console.error(e);
     main.innerHTML =
@@ -159,10 +179,11 @@ async function openPage() {
       "</div>";
   }
 }
-function setup(t = 0, start = 0) {
+function setup(t = 0, start = 0, second = false) {
   clear();
   tab = t;
   const built = data.type === "cinema",
+    front = data.type === "front",
     p = pages[idx],
     task = tasks[tab];
   document.body.className = built ? "embedded" : data.type || "practice";
@@ -170,8 +191,19 @@ function setup(t = 0, start = 0) {
  ${btn("prev", "Previous page", icon("left"), "", idx === 0 ? "disabled" : "")}
  ${btn("menu", "Go to page", "<span>" + range(p) + "</span>", "folio")}
  ${btn("next", "Next page", icon("right"), "", idx === pages.length - 1 ? "disabled" : "")}</div>
- ${built ? ar(data.ar, "embedded-name") : `<nav class="tabs" aria-label="Activities">${tasks.map((v, i) => btn("tab:" + i, v.title, v.title, i === tab ? "active" : "", i === tab ? 'aria-current="step"' : "")).join("")}</nav>`}
- <div class="tools">${built ? "" : `<span id="stars"></span>${btn("teacher", "Teacher guide", icon("teacher") + "<span>Teacher</span>")}`}${btn("fullscreen", "Full screen", icon("expand"))}</div>`;
+ ${front ? "" : built ? ar(data.ar, "embedded-name") : `<nav class="tabs" aria-label="Activities">${tasks.map((v, i) => btn("tab:" + i, v.title, v.title, i === tab ? "active" : "", i === tab ? 'aria-current="step"' : "")).join("")}</nav>`}
+ <div class="tools">${built || front ? "" : `<span id="stars"></span>${btn("teacher", "Teacher guide", icon("teacher") + "<span>Teacher</span>")}`}${btn("fullscreen", "Full screen", icon("expand"))}</div>`;
+  if (front) {
+    window.scrollTo(0, 0);
+    activity = opening({
+      data,
+      n,
+      main,
+      second,
+      step: (delta) => go(idx + delta),
+    });
+    return;
+  }
   if (built) {
     main.innerHTML = `<iframe src="cinema/${n}/" title="${data.en}" allow="fullscreen; autoplay"></iframe>`;
     return;
@@ -225,7 +257,7 @@ function contents() {
   player.stop();
   modal(
     "Starter A1",
-    `<form><label for="jump">Go to page</label> <input id="jump" type="number" min="12" max="76" inputmode="numeric" required value="${n}"><button class="primary">Go</button></form>` +
+    `<form><label for="jump">Go to page</label> <input id="jump" type="text" inputmode="numeric" maxlength="3" pattern="[0-9٠-٩۰-۹]+" required aria-describedby="jump-range" value="${n}"><button class="primary">Go</button></form><small id="jump-range">Pages 1–76 · ١–٧٦</small>` +
       pages
         .map(
           (p, i) =>
@@ -239,9 +271,18 @@ function contents() {
         )
         .join(""),
   );
+  const jump = $("#jump");
+  jump.oninput = () => jump.setCustomValidity("");
+  if (matchMedia("(pointer:fine)").matches) jump.select();
   $("dialog form").onsubmit = (e) => {
     e.preventDefault();
-    navigate(+$("#jump").value);
+    const value = pageNumber(jump.value);
+    if (!Number.isInteger(value) || value < 0 || value > pages.at(-1).end) {
+      jump.setCustomValidity("Choose a page from 1 to 76.");
+      jump.reportValidity();
+      return;
+    }
+    navigate(value || 1);
   };
 }
 function navigate(num) {
@@ -289,13 +330,34 @@ function audioMenu() {
 }
 function intro({ data }) {
   return {
+    tip: "Tap a scene or Listen to hear the section heading. Choose a topic to go to that lesson.",
     render() {
-      main.innerHTML = `<section class="opening"><div class="opener">${data.media
+      main.innerHTML = `<section class="opening ${n === 10 ? "first-section" : ""}"><div class="opener">${data.media
         .split(" ")
-        .map((m, i) => btn("motion:" + i, "Play scene " + (i + 1), film(m)))
+        .map((m, i) =>
+          btn(
+            "motion:" + i,
+            data.scenes?.[i] || "Play scene " + (i + 1),
+            film(m) + (data.scenes && i === 0 ? icon("play") : ""),
+          ),
+        )
         .join(
           "",
-        )}</div><div class="story"><small>SECTION ${n === 42 ? "03" : "04"}</small> ${data.section ? ar(data.section, "subheading") : ""}${ar(data.ar, "prompt")}<h1>${data.en}</h1><div class="jumpers">${data.links.map((k) => btn("jump:" + k, "Page " + k, ar(pages.find((v) => v.n === k).ar))).join("")}</div>${btn("advance", "Begin", "Begin" + icon("right"), "primary")}</div></section>`;
+        )}</div><div class="story"><div class="sectionline"><small>SECTION ${n === 10 ? "01" : n === 42 ? "03" : "04"}</small> ${data.section ? ar(data.section, "subheading") : ""}</div>${ar(data.ar, "prompt")}<h1>${data.en}</h1><div class="jumpers">${data.links
+        .map((k) => {
+          const dest = pages.find((v) => v.n === k);
+          const label = ar(dest.ar);
+          return btn(
+            "jump:" + k,
+            "Page " + k + " · " + dest.en,
+            n === 10
+              ? "<b>" + range(dest) + "</b>" + label + icon("right")
+              : label,
+          );
+        })
+        .join(
+          "",
+        )}</div>${btn("advance", "Begin", "Begin" + icon("right"), "primary")}</div></section>`;
     },
     playAll() {
       credit();
@@ -305,6 +367,7 @@ function intro({ data }) {
     action(key, i) {
       if (key === "motion") {
         credit();
+        $$(".opener video").forEach((video) => video.pause());
         animate(true, $$(".opener button")[i]);
         play([data.intro]);
       }

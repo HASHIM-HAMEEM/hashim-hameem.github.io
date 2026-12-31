@@ -1,0 +1,83 @@
+{
+  "type": "front",
+  "en": "Publication details",
+  "ar": "بروج للنشر والتوزيع",
+  "a": [],
+  "layout": "imprint",
+  "publisher": [
+    "بروج",
+    "BURUJ BOOKS"
+  ],
+  "copyright": "Copyright © 2020 Buruj Books",
+  "notice": "جميع الحقوق محفوظة، لا يجوز إعادة إنتاج أي جزء من هذا الكتاب أو نقله بأي شكل أو بأية وسيلة، سواء كانت إلكترونية أو ميكانيكية، بما في ذلك تصوير الفوتوكوبي أو التسجيل أو بوسائل تخزين المعلومات وأنظمة الاستعادة الأخرى بدون إذن كتابي من الناشر.",
+  "english": "All rights reserved. No part of this book may be reproduced or transmitted in any form or by any means, electronic or mechanical, including photocopying, recording or by any information storage and retrieval system without permission in writing from the Publisher.",
+  "edition": "الطبعة الرابعة: ١٤٤١هـ – ٢٠٢٠م",
+  "numbers": [
+    [
+      "ISBN",
+      "978-977-6631-56-4"
+    ],
+    [
+      "رقم الإيداع",
+      "2017/20916"
+    ],
+    [
+      "رقم النشر",
+      "167"
+    ],
+    [
+      "SET ISBN",
+      "978-977-6631-55-7"
+    ],
+    [
+      "رقم الإيداع",
+      "2017/20915"
+    ]
+  ],
+  "credits": [
+    [
+      "إعداد وتأليف",
+      "صابر المشرفي – سعاد الخولي – أبو أويس محمود"
+    ],
+    [
+      "مراجعة",
+      "طارق حامد رزق"
+    ],
+    [
+      "تصميم",
+      "أحمد نور الدين"
+    ],
+    [
+      "غلاف وإخراج فني",
+      "أحمد شحاتة"
+    ]
+  ],
+  "location": [
+    "القاهرة / مصر",
+    "Cairo / EGYPT"
+  ],
+  "sites": [
+    "www.burujbooks.com",
+    "www.attakallum.com"
+  ],
+  "contact": [
+    "اتصل بنا",
+    "Contact us"
+  ],
+  "details": [
+    [
+      "للمبيعات",
+      "Sales inquiries",
+      "sales@attakallum.com",
+      "sales.attakallum@gmail.com",
+      "(+2) 01023201001 / (+2) 01067251063"
+    ],
+    [
+      "للدعم أونلاين",
+      "Online support",
+      "editorial@attakallum.com",
+      "editorial.attakallum@gmail.com",
+      "(+2) 01022085385"
+    ]
+  ]
+}

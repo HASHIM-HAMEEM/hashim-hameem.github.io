@@ -1,0 +1,32 @@
+{
+  "type": "intro",
+  "span": 2,
+  "section": "أ  ·  الْقِسْمُ الْأَوَّلُ",
+  "en": "Preparation to Arabic",
+  "ar": "التَّهْيِئَةُ اللُّغَوِيَّةُ",
+  "a": [
+    1353
+  ],
+  "intro": [
+    1353,
+    0,
+    7.45
+  ],
+  "links": [
+    12,
+    14,
+    16,
+    18
+  ],
+  "media": "readers crayons pupil laptop lecture shelves desk studygroup",
+  "scenes": [
+    "Reading together",
+    "Colored pencils",
+    "A pupil at the library",
+    "Studying at a computer",
+    "Classroom lecture",
+    "Choosing a book",
+    "Writing at a desk",
+    "Students sharing a laptop"
+  ]
+}
